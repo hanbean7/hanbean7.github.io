@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171b20"/><stop offset="1" stop-color="#273747"/></linearGradient><linearGradient id="board" x2="1" y2="1"><stop stop-color="#176c77"/><stop offset="1" stop-color="#184753"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#bg)"/>
+<g fill="none" stroke="#447d90" stroke-width="3" opacity=".55"><path d="M-20 85H130V155H250"/><path d="M-10 320H170V266H275"/><path d="M700 65H620V134H530"/><path d="M810 340H665V290H535"/><path d="M95 450V350H300"/><path d="M720 0V125H555"/></g>
+<g fill="#7cb5c4"><circle cx="130" cy="85" r="6"/><circle cx="170" cy="320" r="6"/><circle cx="665" cy="340" r="6"/><circle cx="620" cy="65" r="6"/></g>
+<g transform="translate(252 78)"><rect x="0" y="0" rx="24" width="300" height="294" fill="url(#board)" stroke="#85c7cf" stroke-width="6"/>
+<rect x="53" y="70" width="192" height="110" rx="9" fill="#101820" stroke="#203039" stroke-width="6"/>
+<g fill="#afb9b9"><circle cx="20" cy="20" r="7"/><circle cx="280" cy="20" r="7"/><circle cx="20" cy="274" r="7"/><circle cx="280" cy="274" r="7"/></g>
+<g stroke="#0c2933" stroke-width="8"><path d="M30 22v38"/><path d="M30 207v64"/><path d="M54 22v38"/><path d="M54 207v64"/><path d="M78 22v38"/><path d="M78 207v64"/><path d="M102 22v38"/><path d="M102 207v64"/><path d="M126 22v38"/><path d="M126 207v64"/><path d="M150 22v38"/><path d="M150 207v64"/><path d="M174 22v38"/><path d="M174 207v64"/><path d="M198 22v38"/><path d="M198 207v64"/><path d="M222 22v38"/><path d="M222 207v64"/><path d="M246 22v38"/><path d="M246 207v64"/><path d="M270 22v38"/><path d="M270 207v64"/></g>
+<g stroke="#71abb1" stroke-width="3" fill="none"><path d="M65 186v26h70"/><path d="M223 186v26h-46"/><path d="M77 62V36h80"/></g>
+<circle cx="252" cy="226" r="18" fill="#28363d" stroke="#d9ba75" stroke-width="5"/><circle cx="48" cy="229" r="12" fill="#6ac4e2"/>
+<text x="150" y="127" fill="#e9f5f6" font-family="sans-serif" font-size="27" text-anchor="middle" font-weight="bold">MCU</text>
+</g><text x="400" y="414" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#98b8c6" letter-spacing="3">PROTOTYPING / ELECTRONICS</text></svg>
