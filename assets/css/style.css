@@ -6,27 +6,25 @@
 
 /* EDIT COLORS HERE ONLY. All site pages inherit these tokens. */
 :root {
-  /* Main website palette */
-  --bg: #242B35;             /* Page background */
-  --surface: #323C49;        /* Cards and panels */
-  --text: #EAF0F5;           /* Main text */
-  --muted: #B4C0CC;          /* Secondary text */
-  --accent: #7EB6D9;         /* Links and highlights */
-  --accent-dark: #457FAD;    /* Primary buttons */
-  --highlight: #3B4A59;      /* Soft hover highlight */
-  --border: #485665;         /* Dividers and card edges */
-  --tag-bg: #3C4856;         /* Tags and smaller panels */
+  --bg: #F7F4EF;
+  --surface: #FFFDF9;
+  --text: #2F2A26;
+  --muted: #6F655D;
+  --accent: #C86E4A;
+  --accent-dark: #A95534;
+  --highlight: #F1E4DC;
+  --border: #E3D6CC;
+  --tag-bg: #F6ECE6;
 
-  /* Secondary colors shared by all pages */
-  --on-accent: #FFFFFF;      /* Text on filled buttons */
-  --button-hover: #415467;
-  --success: #9FE2BF;        /* Success indicator text */
-  --success-bg: #1B3B30;     /* Success indicator fill */
-  --current: #ED985E;        /* Current milestone */
-  --station-outline: #8193A4;
-  --gallery-bg: #1B242D;
-  --image-bg: #283542;
-  --shadow: rgba(0, 0, 0, 0.25);
+  --on-accent: #FFFFFF;
+  --button-hover: #B7603D;
+  --success: #6FA57A;
+  --success-bg: #E6F1E8;
+  --current: #D9825B;
+  --station-outline: #B9AAA0;
+  --gallery-bg: #EDE4DD;
+  --image-bg: #F3ECE6;
+  --shadow: rgba(47, 42, 38, 0.10);
 }
 
 /* ---------- GLOBAL STYLES ---------- */
