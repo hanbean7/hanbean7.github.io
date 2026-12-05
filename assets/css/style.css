@@ -696,141 +696,81 @@ button:focus-visible,
     margin-bottom: 55px;
   }
 }
-/* =========================================
-   DIY MODULAR BASS PEDALBOARD
-   ========================================= */
-
-.pedalboard-page .project-intro { margin-bottom: 65px; }
-.pedalboard-section-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 22px; }
-.pedalboard-section-heading h2 { margin: 6px 0 0; }
-.pedalboard-section-heading .eyebrow { margin: 0; }
-.pedal-live-label { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; background: #EAF5FC; color: var(--text); border: 1px solid var(--border); font-size: 12px; font-weight: 600; }
-.pedal-live-label > span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4C9A80; }
-.pedalboard-overview { border: 1px solid var(--border); border-radius: 14px; padding: 28px; background: var(--surface); }
-.pedalboard-overview-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 19px; }
-.pedalboard-overview-top strong { font-size: 19px; font-family: 'Space Grotesk', Arial, sans-serif; }
-.pedalboard-overview-top span, .pedalboard-progress-caption, .pedal-small-note { color: var(--muted); font-size: 13px; }
-.pedal-progress-track { height: 9px; border-radius: 20px; background: #E7EFF4; overflow: hidden; }
-.pedal-progress-fill { background: var(--text); border-radius: inherit; height: 100%; transition: width 350ms ease; }
-.pedalboard-progress-caption { margin: 10px 0 0; line-height: 1.6; }
-.pedalboard-current-focus { padding-top: 18px; margin: 22px 0 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
-.pedalboard-current-focus strong { color: var(--text); }
-.pedal-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.pedal-module { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; min-width: 0; }
-.pedal-module-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.pedal-module-number { font-size: 10px; letter-spacing: 1.7px; font-weight: 700; color: #527FA0; margin: 0; }
-.pedal-module h3 { font-size: 22px; line-height: 1.3; margin: 8px 0 0; }
-.pedal-status { font-size: 11px; color: var(--muted); background: #F0F3F5; border: 1px solid var(--border); padding: 4px 8px; border-radius: 99px; white-space: nowrap; }
-.pedal-status.is-active { color: #755422; background: #FFF4DB; border-color: #EEDDB7; }
-.pedal-status.is-done { color: #246B54; background: #E6F5EF; border-color: #C5E5D7; }
-.pedal-module .pedal-module-role { margin: 14px 0 7px; font-weight: 600; font-size: 13px; color: var(--text); }
-.pedal-module .pedal-module-description { color: var(--muted); font-size: 13px; line-height: 1.75; margin: 0 0 19px; }
-.pedal-module-stats { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 9px; }
-.pedal-module-stats strong { color: var(--text); }
-.pedal-module .pedal-progress-track { height: 7px; }
-.pedal-milestones { padding: 16px 0 0; margin: 18px 0 0; list-style: none; border-top: 1px solid var(--border); }
-.milestone { display: flex; align-items: flex-start; gap: 9px; margin-bottom: 11px; font-size: 12px; line-height: 1.55; }
-.milestone:last-child { margin-bottom: 0; }
-.milestone-icon { width: 14px; flex: 0 0 14px; font-weight: 700; color: #90A2AE; }
-.milestone-done .milestone-icon { color: #4C9A80; }
-.milestone-active .milestone-icon { color: #BE8C35; }
-.milestone-title { flex: 1; color: var(--muted); }
-.milestone-done .milestone-title, .milestone-active .milestone-title { color: var(--text); }
-.milestone-status { flex: 0 0 auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
-.milestone-active .milestone-status { color: #9B702C; }
-.milestone-done .milestone-status { color: #32846A; }
-.pedal-method-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.pedal-method-grid > div { padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
-.pedal-method-number { font-size: 12px; font-weight: 700; color: #527FA0; letter-spacing: 1px; }
-.pedal-method-grid h3 { margin: 10px 0; font-size: 19px; }
-.pedal-method-grid p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.8; }
-.pedal-log { list-style: none; padding: 0; margin: 20px 0 0; }
-.pedal-log-entry { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 17px 0; border-top: 1px solid var(--border); }
-.pedal-log-date { font-size: 12px; color: var(--muted); }
-.pedal-log-entry h3 { margin: 0 0 6px; font-size: 17px; }
-.pedal-log-entry p { margin: 0; font-size: 14px; }
-.pedalboard-disclaimer { margin-top: 22px; font-size: 13px; }
-
-@media (max-width: 768px) {
-  .pedal-modules, .pedal-method-grid { grid-template-columns: 1fr; }
-  .pedalboard-overview { padding: 20px; }
-  .pedal-module { padding: 20px; }
-  .pedal-log-entry { grid-template-columns: 1fr; gap: 5px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pedal-progress-fill { transition: none; }
-}
-
 
 /* =========================================
-   PEDALBOARD MILESTONE CHECKLIST FIX
+   PEDALBOARD DEVELOPMENT METRO
    ========================================= */
-
-.pedal-milestones {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.pedal-metro-page { max-width:1120px; }
+.pedal-metro-page .project-intro { margin-bottom:30px; }
+.pedal-metro-page .project-intro h1 { max-width:850px; }
+.pedal-metro-page .project-lead { max-width:760px; font-size:17px; }
+.pedal-metro-page .tags { margin-top:18px; }
+.metro-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:28px 0 50px; }
+.metro-stat, .metro-map, .metro-workbench-content, .metro-log-card { background:var(--surface); border:1px solid var(--border); border-radius:15px; }
+.metro-stat { padding:23px; min-width:0; }
+.metro-kicker { font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin:0; }
+.metro-stat-value { font-family:'Space Grotesk',Arial,sans-serif; font-weight:700; font-size:29px; line-height:1.25; margin:9px 0 0; }
+.metro-stat-text { font-size:19px; }
+.metro-sub { color:var(--muted); font-size:12px; margin:6px 0 0; }
+.metro-progress-track { height:6px; border-radius:20px; background:#E6EFF4; overflow:hidden; margin-top:16px; }
+.metro-progress-track span { display:block; height:100%; border-radius:inherit; background:var(--text); transition:width .3s; }
+.metro-section { margin:0 0 52px; }
+.metro-section-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.metro-section-head h2 { margin:0; font-size:29px; }
+.metro-section-head > span { font-size:12px; color:var(--muted); }
+.metro-map { padding:26px 28px 16px; }
+.metro-map-head { display:flex; justify-content:space-between; gap:18px; align-items:center; flex-wrap:wrap; }
+.metro-map-head h3 { margin:0; font-size:18px; }
+.metro-legend { display:flex; flex-wrap:wrap; gap:16px; font-size:11px; color:var(--muted); }
+.metro-legend-dot { display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; border:2px solid #9EACB8; border-radius:50%; background:#fff; }
+.metro-legend-dot.metro-done { background:var(--text); border-color:var(--text); }
+.metro-legend-dot.metro-now { border:3px solid #ED985E; }
+.metro-map-scroll { overflow-x:auto; overflow-y:hidden; margin-top:23px; padding-bottom:12px; }
+.metro-map-inner { min-width:825px; }
+.metro-label-row { display:grid; grid-template-columns:175px repeat(7,minmax(0,1fr)); align-items:end; margin-bottom:12px; }
+.metro-label-row span { color:#718B9A; font-size:10px; text-align:center; line-height:1.4; }
+.metro-lines { display:flex; flex-direction:column; gap:18px; }
+.metro-line { display:grid; grid-template-columns:175px minmax(0,1fr); align-items:center; min-height:49px; }
+.metro-line-label { display:flex; align-items:center; gap:10px; color:var(--text); font-size:13px; font-weight:700; white-space:nowrap; }
+.metro-line-number { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; background:var(--metro-line); color:white; border-radius:9px; font-size:12px; }
+.metro-route { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:center; position:relative; min-height:45px; }
+.metro-route::before { content:""; position:absolute; height:6px; left:7.142857%; right:7.142857%; top:calc(50% - 3px); background:var(--metro-line); border-radius:12px; opacity:.9; }
+.metro-stop { position:relative; z-index:1; justify-self:center; width:21px; height:21px; appearance:none; padding:0; border:4px solid var(--metro-line); background:#fff; border-radius:50%; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+.metro-stop:hover, .metro-stop:focus-visible { transform:scale(1.22); }
+.metro-stop:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
+.metro-stop-done { background:var(--metro-line); }
+.metro-stop-active { width:29px; height:29px; border-width:7px; box-shadow:0 0 0 5px #FFE9D7; }
+.metro-stop-selected { box-shadow:0 0 0 5px #D5E8F6; }
+.metro-map-foot { display:flex; justify-content:space-between; align-items:center; gap:14px; border-top:1px solid #EBF0F3; padding-top:14px; font-size:12px; color:var(--muted); }
+.metro-map-foot p { margin:0; }
+.metro-map-foot strong { color:var(--text); }
+.metro-map-foot > span { flex-shrink:0; }
+.metro-workbench { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+.metro-workbench img { width:100%; height:390px; display:block; object-fit:cover; object-position:center 54%; border-radius:14px; }
+.metro-workbench-content { padding:28px; display:flex; flex-direction:column; justify-content:center; }
+.metro-success { align-self:flex-start; color:#287457; background:#E7F4EB; font-size:11px; font-weight:700; border-radius:30px; padding:6px 11px; }
+.metro-workbench-content h3 { font-size:27px; margin:15px 0 7px; }
+.metro-workbench-content p { color:var(--muted); font-size:14px; line-height:1.75; margin:0 0 14px; }
+.metro-chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:10px; }
+.metro-chips span { font-size:11px; font-weight:600; color:var(--text); background:#EAF5FC; text-align:center; border-radius:7px; padding:10px 5px; }
+.metro-workbench-bottom { display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--border); margin-top:25px; padding-top:17px; font-size:12px; }
+.metro-workbench-bottom span { color:var(--muted); }
+.metro-log { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.metro-log-card { padding:23px; }
+.metro-log-card time { color:#527FA0; font-size:11px; font-weight:700; }
+.metro-log-card h3 { font-size:17px; margin:8px 0; }
+.metro-log-card p { font-size:13px; color:var(--muted); line-height:1.65; margin:0; }
+.metro-footnote { text-align:center; font-size:12px; color:var(--muted); margin:30px 0 55px; }
+@media(max-width:760px) {
+  .metro-stats { grid-template-columns:1fr; gap:10px; }
+  .metro-stat { padding:18px; }
+  .metro-section-head h2 { font-size:25px; }
+  .metro-map { padding:18px; }
+  .metro-workbench { grid-template-columns:1fr; }
+  .metro-workbench img { height:350px; }
+  .metro-log { grid-template-columns:1fr; }
+  .metro-map-foot { flex-wrap:wrap; }
 }
-
-.pedal-milestones .milestone {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 12px;
-  padding: 12px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
-.milestone-icon {
-  color: var(--accent);
-  font-size: 17px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.milestone-title {
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.milestone-status {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-  line-height: 1.8;
-}
-
-.milestone-done .milestone-icon {
-  color: #4C9A80;
-}
-
-.milestone-done .milestone-title {
-  color: var(--muted);
-}
-
-.milestone-active {
-  border-color: var(--accent) !important;
-  background: #EFF7FC !important;
-}
-
-.milestone-active .milestone-icon,
-.milestone-active .milestone-status {
-  color: #355872;
-  font-weight: 600;
-}
-
-@media (max-width: 600px) {
-  .pedal-milestones .milestone {
-    grid-template-columns: 20px minmax(0, 1fr);
-  }
-
-  .milestone-status {
-    grid-column: 2;
-  }
+@media(prefers-reduced-motion:reduce) {
+  .metro-stop, .metro-progress-track span { transition:none; }
 }
