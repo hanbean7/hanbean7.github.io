@@ -1,82 +1,290 @@
+
+---
+---
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+  <!-- =========================================
+       PAGE METADATA
+       ========================================= -->
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DIY modular bass pedalboard by Lukas Kim: a five-pedal engineering roadmap, custom PCB development, and a working TL072 preamp prototype.">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="DIY modular bass pedalboard by Lukas Kim: a five-pedal engineering roadmap, custom PCB development, and a working TL072 preamp prototype.">
+
   <title>DIY Modular Bass Pedalboard | Lukas Kim</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- ---------- GOOGLE FONTS ---------- -->
+
+  <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+  <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+
+  <!-- ---------- STYLESHEETS ---------- -->
+
+  <!-- Main portfolio theme and shared layout -->
   <link rel="stylesheet"
-      href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+        href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+
+  <!-- Pedalboard-specific layout and subway roadmap -->
   <link rel="stylesheet"
-      href="/assets/css/pedalboard.css?v={{ site.time | date: '%s' }}">
-  <script src="/assets/js/pedalboard-progress.js" defer></script>
+        href="/assets/css/pedalboard.css?v={{ site.time | date: '%s' }}">
+
+
+  <!-- ---------- JAVASCRIPT ---------- -->
+
+  <!-- Milestone data, progress tracker, and build log -->
+  <script src="/assets/js/pedalboard-progress.js"
+          defer></script>
+
 </head>
+
+
 <body>
+
+  <!-- =========================================
+       NAVIGATION BAR
+       ========================================= -->
+
   <header>
     <nav class="navbar" aria-label="Main navigation">
+
+      <!-- Portfolio logo -->
       <a href="/" class="logo">LK.</a>
+
+      <!-- Navigation links -->
       <div class="nav-links">
         <a href="/#about">About</a>
         <a href="/#projects">Projects</a>
         <a href="/#skills">Skills</a>
         <a href="/#contact">Contact</a>
       </div>
+
     </nav>
   </header>
 
+
+  <!-- =========================================
+       MAIN PROJECT PAGE
+       ========================================= -->
+
   <main class="project-page pedal-metro-page">
-    <a href="/#projects" class="back-link">← Back to Projects</a>
+
+    <!-- Return to homepage projects -->
+    <a href="/#projects" class="back-link">
+      ← Back to Projects
+    </a>
+
+
+    <!-- =========================================
+         1. PROJECT INTRODUCTION
+         ========================================= -->
+
     <section class="project-intro">
-      <p class="eyebrow">ELECTRONICS / AUDIO ENGINEERING · PERSONAL PROJECT</p>
-      <h1>DIY Modular<br>Bass Pedalboard</h1>
-      <p class="project-lead">Five custom pedals. One evolving signal chain. From breadboard prototypes to custom PCBs.</p>
+
+      <!-- Project category -->
+      <p class="eyebrow">
+        ELECTRONICS / AUDIO ENGINEERING · PERSONAL PROJECT
+      </p>
+
+      <!-- Project title -->
+      <h1>
+        DIY Modular<br>
+        Bass Pedalboard
+      </h1>
+
+      <!-- Short project description -->
+      <p class="project-lead">
+        Five custom pedals. One evolving signal chain.
+        From breadboard prototypes to custom PCBs.
+      </p>
+
+      <!-- Technology tags -->
       <div class="tags">
         <span>Analog Electronics</span>
         <span>TL072</span>
         <span>PCB Design (Planned)</span>
         <span>Audio Effects</span>
       </div>
+
     </section>
 
-    <section class="metro-stats" aria-label="Project progress overview">
-      <div class="metro-stat">
-        <p class="metro-kicker">Overall journey</p>
-        <p class="metro-stat-value" id="metro-total">3 / 35</p>
-        <p class="metro-sub">milestones complete</p>
-        <div class="metro-progress-track" role="progressbar" aria-label="Overall milestone completion" aria-valuemin="0" aria-valuemax="35" aria-valuenow="3" id="metro-progress"><span style="width:8.57%"></span></div>
-      </div>
-      <div class="metro-stat">
-        <p class="metro-kicker">Currently building</p>
-        <p class="metro-stat-value metro-stat-text" id="metro-focus-title">Preamp / EQ</p>
-        <p class="metro-sub" id="metro-focus-detail">V1 functional test complete</p>
-      </div>
-      <div class="metro-stat">
-        <p class="metro-kicker">Last updated</p>
-        <p class="metro-stat-value metro-stat-text" id="metro-updated">Dec 4, 2026</p>
-        <p class="metro-sub">Manually published to GitHub</p>
-      </div>
-    </section>
 
-    <section class="metro-section" aria-labelledby="metro-heading">
-      <div class="metro-section-head">
-        <h2 id="metro-heading">Development Metro</h2>
-        <span>Click a station to explore</span>
-      </div>
-      <div class="metro-map">
-        <div class="metro-map-head">
-          <h3>5 lines · 35 stations</h3>
-          <div class="metro-legend" aria-label="Station key">
-            <span><i class="metro-legend-dot metro-done"></i>Done</span>
-            <span><i class="metro-legend-dot metro-now"></i>Current</span>
-            <span><i class="metro-legend-dot"></i>Planned</span>
-          </div>
+    <!-- =========================================
+         2. PROJECT PROGRESS OVERVIEW
+         ========================================= -->
+
+    <section class="metro-stats"
+             aria-label="Project progress overview">
+
+
+      <!-- ---------- OVERALL PROGRESS ---------- -->
+
+      <div class="metro-stat">
+
+        <p class="metro-kicker">
+          Overall journey
+        </p>
+
+        <!-- Automatically updated by JavaScript -->
+        <p class="metro-stat-value"
+           id="metro-total">
+          3 / 35
+        </p>
+
+        <p class="metro-sub">
+          milestones complete
+        </p>
+
+        <!-- Overall progress bar -->
+        <div
+          class="metro-progress-track"
+          id="metro-progress"
+          role="progressbar"
+          aria-label="Overall milestone completion"
+          aria-valuemin="0"
+          aria-valuemax="35"
+          aria-valuenow="3">
+
+          <span style="width: 8.57%"></span>
+
         </div>
-        <div class="metro-map-scroll" tabindex="0" aria-label="Scrollable subway-style pedal roadmap">
+
+      </div>
+
+
+      <!-- ---------- CURRENT PROJECT ---------- -->
+
+      <div class="metro-stat">
+
+        <p class="metro-kicker">
+          Currently building
+        </p>
+
+        <!-- Automatically updated by JavaScript -->
+        <p class="metro-stat-value metro-stat-text"
+           id="metro-focus-title">
+          Preamp / EQ
+        </p>
+
+        <p class="metro-sub"
+           id="metro-focus-detail">
+          V1 functional test complete
+        </p>
+
+      </div>
+
+
+      <!-- ---------- LAST UPDATED ---------- -->
+
+      <div class="metro-stat">
+
+        <p class="metro-kicker">
+          Last updated
+        </p>
+
+        <!-- Automatically updated by JavaScript -->
+        <p class="metro-stat-value metro-stat-text"
+           id="metro-updated">
+          Dec 4, 2026
+        </p>
+
+        <p class="metro-sub">
+          Manually published to GitHub
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         3. DEVELOPMENT SUBWAY ROADMAP
+         ========================================= -->
+
+    <section class="metro-section"
+             aria-labelledby="metro-heading">
+
+
+      <!-- ---------- SECTION HEADING ---------- -->
+
+      <div class="metro-section-head">
+
+        <h2 id="metro-heading">
+          Development Metro
+        </h2>
+
+        <span>
+          Click a station to explore
+        </span>
+
+      </div>
+
+
+      <!-- ---------- SUBWAY MAP CONTAINER ---------- -->
+
+      <div class="metro-map">
+
+
+        <!-- Map heading and milestone legend -->
+        <div class="metro-map-head">
+
+          <h3>
+            5 lines · 35 stations
+          </h3>
+
+          <div class="metro-legend"
+               aria-label="Station key">
+
+            <!-- Completed milestone -->
+            <span>
+              <i class="metro-legend-dot metro-done"></i>
+              Done
+            </span>
+
+            <!-- Current milestone -->
+            <span>
+              <i class="metro-legend-dot metro-now"></i>
+              Current
+            </span>
+
+            <!-- Planned milestone -->
+            <span>
+              <i class="metro-legend-dot"></i>
+              Planned
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- ---------- SCROLLABLE SUBWAY MAP ---------- -->
+
+        <div class="metro-map-scroll"
+             tabindex="0"
+             aria-label="Scrollable subway-style pedal roadmap">
+
           <div class="metro-map-inner">
-            <div class="metro-label-row" aria-hidden="true">
+
+
+            <!-- Milestone column headings -->
+            <div class="metro-label-row"
+                 aria-hidden="true">
+
               <span></span>
               <span>Plan</span>
               <span>Research /<br>Breadboard</span>
@@ -85,44 +293,202 @@
               <span>PCB<br>Assembly</span>
               <span>Enclosure</span>
               <span>Final<br>Validation</span>
+
             </div>
-            <div id="metro-lines" class="metro-lines"></div>
+
+
+            <!--
+              SUBWAY LINES
+
+              JavaScript generates all five pedal lines here.
+              Edit milestones in pedalboard-progress.js,
+              not in this HTML file.
+            -->
+            <div id="metro-lines"
+                 class="metro-lines">
+            </div>
+
           </div>
+
         </div>
+
+
+        <!-- ---------- SELECTED STATION DETAILS ---------- -->
+
         <div class="metro-map-foot">
-          <p id="metro-station-detail" aria-live="polite"><strong>Current stop:</strong> Preamp / EQ — custom PCB design (next)</p>
-          <span>Swipe sideways on mobile ↔</span>
+
+          <!-- Updated when a station is clicked -->
+          <p id="metro-station-detail"
+             aria-live="polite">
+
+            <strong>Current stop:</strong>
+            Preamp / EQ — custom PCB design (next)
+
+          </p>
+
+          <span>
+            Swipe sideways on mobile ↔
+          </span>
+
         </div>
+
       </div>
+
     </section>
 
-    <section class="metro-section" aria-labelledby="workbench-heading">
+
+    <!-- =========================================
+         4. ON THE WORKBENCH
+         ========================================= -->
+
+    <section class="metro-section"
+             aria-labelledby="workbench-heading">
+
+
+      <!-- ---------- SECTION HEADING ---------- -->
+
       <div class="metro-section-head">
-        <h2 id="workbench-heading">On the Workbench</h2>
-        <span>Real build · Preamp V1</span>
+
+        <h2 id="workbench-heading">
+          On the Workbench
+        </h2>
+
+        <span>
+          Real build · Preamp V1
+        </span>
+
       </div>
+
+
+      <!-- ---------- FEATURED PROTOTYPE ---------- -->
+
       <div class="metro-workbench">
-        <img src="/assets/images/preamp-v1.jpg" alt="Actual TL072 bass preamp V1 breadboard circuit with wires, battery, audio jacks, and a potentiometer" loading="lazy">
+
+
+        <!-- Prototype photograph -->
+        <img
+          src="/assets/images/preamp-v1.jpg"
+          alt="Actual TL072 bass preamp V1 breadboard circuit with wires, battery, audio jacks, and a potentiometer"
+          loading="lazy">
+
+
+        <!-- Prototype information -->
         <div class="metro-workbench-content">
-          <span class="metro-success">✓ Working prototype</span>
-          <h3>TL072 Preamp V1</h3>
-          <p>Built and tested on a breadboard. Next: refine the circuit, record measurements, and design a custom PCB.</p>
-          <div class="metro-chips"><span>9V Battery</span><span>Analog Audio</span><span>Through-Hole</span></div>
-          <div class="metro-workbench-bottom"><span>PREAMP / EQ LINE</span><strong>3 / 7 stations</strong></div>
+
+          <!-- Build status -->
+          <span class="metro-success">
+            ✓ Working prototype
+          </span>
+
+          <!-- Prototype title -->
+          <h3>
+            TL072 Preamp V1
+          </h3>
+
+          <!-- Short description -->
+          <p>
+            Built and tested on a breadboard.
+            Next: refine the circuit, record measurements,
+            and design a custom PCB.
+          </p>
+
+
+          <!-- Prototype technology tags -->
+          <div class="metro-chips">
+            <span>9V Battery</span>
+            <span>Analog Audio</span>
+            <span>Through-Hole</span>
+          </div>
+
+
+          <!-- Prototype progress -->
+          <div class="metro-workbench-bottom">
+
+            <span>
+              PREAMP / EQ LINE
+            </span>
+
+            <strong>
+              3 / 7 stations
+            </strong>
+
+          </div>
+
         </div>
+
       </div>
+
     </section>
 
-    <section class="metro-section" aria-labelledby="log-heading">
+
+    <!-- =========================================
+         5. DEVELOPMENT BUILD LOG
+         ========================================= -->
+
+    <section class="metro-section"
+             aria-labelledby="log-heading">
+
+
+      <!-- ---------- SECTION HEADING ---------- -->
+
       <div class="metro-section-head">
-        <h2 id="log-heading">Build Log</h2>
-        <span>Short notes · Real progress</span>
+
+        <h2 id="log-heading">
+          Build Log
+        </h2>
+
+        <span>
+          Short notes · Real progress
+        </span>
+
       </div>
-      <div class="metro-log" id="metro-log"></div>
+
+
+      <!--
+        BUILD LOG ENTRIES
+
+        Entries are generated automatically by JavaScript.
+        Add or edit entries in pedalboard-progress.js.
+      -->
+      <div class="metro-log"
+           id="metro-log">
+      </div>
+
     </section>
-    <p class="metro-footnote">Work in progress · Station completion reflects published milestones, not a percentage of engineering effort.</p>
-    <a href="/#projects" class="back-link">← Back to Projects</a>
+
+
+    <!-- =========================================
+         6. PROJECT FOOTNOTE
+         ========================================= -->
+
+    <p class="metro-footnote">
+      Work in progress · Station completion reflects
+      published milestones, not a percentage of
+      engineering effort.
+    </p>
+
+
+    <!-- ---------- BACK TO PROJECTS ---------- -->
+
+    <a href="/#projects" class="back-link">
+      ← Back to Projects
+    </a>
+
   </main>
-  <footer><p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p></footer>
+
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
+
+  <footer>
+
+    <p>
+      &copy; 2026 Lukas Kim.
+      Built with GitHub Pages.
+    </p>
+
+  </footer>
+
 </body>
 </html>
