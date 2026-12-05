@@ -4,18 +4,29 @@
 
 /* ---------- COLOR PALETTE ---------- */
 
+/* EDIT COLORS HERE ONLY. All site pages inherit these tokens. */
 :root {
-  --bg: #101011;
-  --surface: #1E1E21;
-  --text: #F3F4F6;
-  --muted: #B7BDC6;
-  --accent: #79B8D4;
-  --highlight: #2A2E34;
-  --border: #36363B;
+  /* Main website palette */
+  --bg: #242B35;             /* Page background */
+  --surface: #323C49;        /* Cards and panels */
+  --text: #EAF0F5;           /* Main text */
+  --muted: #B4C0CC;          /* Secondary text */
+  --accent: #7EB6D9;         /* Links and highlights */
+  --accent-dark: #457FAD;    /* Primary buttons */
+  --highlight: #3B4A59;      /* Soft hover highlight */
+  --border: #485665;         /* Dividers and card edges */
+  --tag-bg: #3C4856;         /* Tags and smaller panels */
 
-  --accent-dark: #4F86A2;
-  --tag-bg: #25282E;
-  --shadow: rgba(0, 0, 0, 0.28);
+  /* Secondary colors shared by all pages */
+  --on-accent: #FFFFFF;      /* Text on filled buttons */
+  --button-hover: #415467;
+  --success: #9FE2BF;        /* Success indicator text */
+  --success-bg: #1B3B30;     /* Success indicator fill */
+  --current: #ED985E;        /* Current milestone */
+  --station-outline: #8193A4;
+  --gallery-bg: #1B242D;
+  --image-bg: #283542;
+  --shadow: rgba(0, 0, 0, 0.25);
 }
 
 /* ---------- GLOBAL STYLES ---------- */
@@ -194,7 +205,7 @@ header {
 
 .btn.primary {
   background: var(--accent-dark);
-  color: #FFFFFF;
+  color: var(--on-accent);
 }
 
 .btn.secondary {
@@ -205,8 +216,8 @@ header {
 
 .btn:hover {
   transform: translateY(-2px);
-  background: #2E333A;
-  color: #FFFFFF;
+  background: var(--button-hover);
+  color: var(--on-accent);
 }
 
 /* ---------- PROJECT GRID ---------- */
@@ -531,7 +542,7 @@ button:focus-visible,
 }
 
 .progress-dot.complete {
-  background: #4C9A80;
+  background: var(--success);
 }
 
 .progress-dot.planned {
@@ -595,7 +606,7 @@ button:focus-visible,
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
-  background: #151618;
+  background: var(--gallery-bg);
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
