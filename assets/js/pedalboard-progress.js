@@ -300,7 +300,7 @@ const pedalboardData = {
     const stats = element("div", "pedal-module-stats");
 
     stats.append(
-      element("span", "", "Milestone progress"),
+      element("span", "", "Milestone progress "),
       element(
         "strong",
         "",
