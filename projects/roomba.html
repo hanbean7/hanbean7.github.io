@@ -1,24 +1,40 @@
+---
+---
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+  <!-- =========================================
+       PAGE METADATA
+       ========================================= -->
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="C++ Robotic Vacuum Simulator by Lukas Kim, featuring BFS pathfinding, 2-opt route optimization, and Windows GDI visualization.">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="C++ Robotic Vacuum Simulator by Lukas Kim, featuring BFS pathfinding, 2-opt route optimization, and Windows GDI visualization.">
 
   <title>Robotic Vacuum Simulator | Lukas Kim</title>
 
-  <!-- Google Fonts -->
+  <!-- ---------- GOOGLE FONTS ---------- -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
-  <!-- Main stylesheet -->
+  <!-- ---------- SHARED WEBSITE STYLESHEET ---------- -->
+  <!-- The Jekyll version parameter refreshes CSS after new deployments. -->
+
   <link rel="stylesheet"
-      href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+        href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
 </head>
 
 <body>
+  <!-- =========================================
+       NAVIGATION BAR
+       ========================================= -->
 
   <header>
     <nav class="navbar" aria-label="Main navigation">
@@ -33,17 +49,27 @@
     </nav>
   </header>
 
-  <main class="project-page">
+  <!-- =========================================
+       MAIN PROJECT PAGE
+       ========================================= -->
 
+  <main class="project-page">
     <a href="/#projects" class="back-link">← Back to Projects</a>
+
+    <!-- =========================================
+         1. PROJECT INTRODUCTION
+         ========================================= -->
 
     <section class="project-intro">
       <p class="eyebrow">SOFTWARE / ROBOTICS</p>
       <h1>C++ Robotic Vacuum Simulator</h1>
+
       <p class="project-lead">
         A 2D robotic vacuum simulation featuring obstacle-aware pathfinding,
         optimized cleaning routes, and animated room coverage.
       </p>
+
+      <!-- Project technologies -->
       <div class="tags">
         <span>C++</span>
         <span>BFS</span>
@@ -53,23 +79,40 @@
       </div>
     </section>
 
-    <!-- Draggable Screenshot Slideshow -->
+    <!-- =========================================
+         2. SIMULATION SCREENSHOT GALLERY
+         ========================================= -->
+
     <section class="project-gallery" aria-labelledby="gallery-title">
       <div class="gallery-heading">
         <h2 id="gallery-title">Simulation Gallery</h2>
         <span class="gallery-hint">Drag or swipe to explore ↔</span>
       </div>
+
       <p class="gallery-description">
         Explore different room layouts and stages of the cleaning simulation.
       </p>
 
-      <div class="roomba-carousel" aria-roledescription="carousel" aria-label="Roomba simulator screenshots">
-        <div class="carousel-viewport" id="roombaViewport" tabindex="0"
+      <!-- ---------- DRAGGABLE IMAGE CAROUSEL ---------- -->
+      <!-- The slideshow script at the end of this file controls this gallery. -->
+      <div class="roomba-carousel"
+           aria-roledescription="carousel"
+           aria-label="Roomba simulator screenshots">
+
+        <!-- Viewport: pointer dragging and arrow-key navigation -->
+        <div class="carousel-viewport"
+             id="roombaViewport"
+             tabindex="0"
              aria-label="Screenshot gallery. Drag, swipe, or use left and right arrow keys to change images.">
 
+          <!-- Track: JavaScript translates this element between images -->
           <div class="carousel-track" id="roombaTrack">
 
-            <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+            <!-- Screenshot 1 -->
+            <div class="carousel-slide"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="1 of 3">
               <img
                 src="/assets/images/roomba-simulator1.png"
                 alt="Robotic vacuum simulator screenshot showing a room layout and cleaning progress"
@@ -77,7 +120,12 @@
                 fetchpriority="high">
             </div>
 
-            <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+            <!-- Screenshot 2 -->
+            <div class="carousel-slide"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="2 of 3"
+                 aria-hidden="true">
               <img
                 src="/assets/images/roomba-simulator2.png"
                 alt="Second view of the robotic vacuum simulator"
@@ -85,7 +133,12 @@
                 loading="lazy">
             </div>
 
-            <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+            <!-- Screenshot 3 -->
+            <div class="carousel-slide"
+                 role="group"
+                 aria-roledescription="slide"
+                 aria-label="3 of 3"
+                 aria-hidden="true">
               <img
                 src="/assets/images/roomba-simulator3.png"
                 alt="Third view of the robotic vacuum simulator"
@@ -96,20 +149,34 @@
           </div>
         </div>
 
+        <!-- ---------- SLIDESHOW INDICATORS ---------- -->
+        <!-- The data-slide values correspond to the image indexes above. -->
         <div class="carousel-indicators" aria-label="Choose screenshot">
-          <button type="button" class="carousel-dot active" data-slide="0"
-                  aria-label="Show screenshot 1" aria-current="true"></button>
-          <button type="button" class="carousel-dot" data-slide="1"
+          <button type="button"
+                  class="carousel-dot active"
+                  data-slide="0"
+                  aria-label="Show screenshot 1"
+                  aria-current="true"></button>
+          <button type="button"
+                  class="carousel-dot"
+                  data-slide="1"
                   aria-label="Show screenshot 2"></button>
-          <button type="button" class="carousel-dot" data-slide="2"
+          <button type="button"
+                  class="carousel-dot"
+                  data-slide="2"
                   aria-label="Show screenshot 3"></button>
         </div>
 
-        <p class="carousel-counter" id="carouselCounter" aria-live="polite">
-          1 / 3
-        </p>
+        <!-- Slide counter, updated by JavaScript -->
+        <p class="carousel-counter"
+           id="carouselCounter"
+           aria-live="polite">1 / 3</p>
       </div>
     </section>
+
+    <!-- =========================================
+         3. PROJECT OVERVIEW
+         ========================================= -->
 
     <section class="project-detail">
       <h2>Project Overview</h2>
@@ -128,9 +195,14 @@
       </p>
     </section>
 
+    <!-- =========================================
+         4. DESIGN & IMPLEMENTATION
+         ========================================= -->
+
     <section class="project-detail">
       <h2>Design &amp; Implementation</h2>
 
+      <!-- Grid representation -->
       <h3>Grid-Based Environment</h3>
       <p>
         Each cell is classified as free floor, wall, furniture, or outside
@@ -138,6 +210,7 @@
         different home layouts and obstacle arrangements.
       </p>
 
+      <!-- Path planning -->
       <h3>BFS Pathfinding</h3>
       <p>
         Breadth-First Search (BFS) identifies accessible floor cells and
@@ -146,6 +219,7 @@
         furniture.
       </p>
 
+      <!-- Route improvement -->
       <h3>2-opt Route Optimization</h3>
       <p>
         The planner starts with a zigzag route and multiple nearest-neighbour
@@ -153,6 +227,7 @@
         cells are visited. The resulting route begins and ends at the dock.
       </p>
 
+      <!-- Desktop interface -->
       <h3>Windows API Visualization</h3>
       <p>
         Windows GDI renders the room, furniture, robot, and cleaning trail.
@@ -161,35 +236,35 @@
       </p>
     </section>
 
+    <!-- =========================================
+         5. DEVELOPMENT PROGRESS
+         ========================================= -->
+
     <section class="project-detail">
       <h2>Development Progress</h2>
 
+      <!-- Complete/planned states use the shared .progress-dot CSS classes. -->
       <div class="progress-list">
         <div>
           <span class="progress-dot complete" aria-hidden="true"></span>
           Grid-based room representation and five preset layouts
         </div>
-
         <div>
           <span class="progress-dot complete" aria-hidden="true"></span>
           Windows API / GDI graphical rendering
         </div>
-
         <div>
           <span class="progress-dot complete" aria-hidden="true"></span>
           BFS pathfinding around known obstacles
         </div>
-
         <div>
           <span class="progress-dot complete" aria-hidden="true"></span>
           Route optimization using 2-opt
         </div>
-
         <div>
           <span class="progress-dot complete" aria-hidden="true"></span>
           Animated cleaning progress and return to dock
         </div>
-
         <div>
           <span class="progress-dot planned" aria-hidden="true"></span>
           Interactive obstacle and furniture placement (future improvement)
@@ -197,9 +272,12 @@
       </div>
     </section>
 
+    <!-- =========================================
+         6. TECHNOLOGIES USED
+         ========================================= -->
+
     <section class="project-detail">
       <h2>Technologies Used</h2>
-
       <div class="tags">
         <span>C++17</span>
         <span>Windows API</span>
@@ -211,34 +289,44 @@
       </div>
     </section>
 
+    <!-- =========================================
+         7. PROJECT REPOSITORY
+         ========================================= -->
+
     <section class="project-detail">
       <h2>Project Repository</h2>
-
       <p>
         Source code and development updates will be linked here when the
         project repository is ready to share.
       </p>
 
-      <a
-        href="https://github.com/hanbean7"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn secondary">
+      <!-- Currently links to the GitHub profile, not a project-specific repo. -->
+      <a href="https://github.com/hanbean7"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn secondary">
         View GitHub Profile
       </a>
     </section>
 
+    <!-- ---------- BACK TO PROJECTS ---------- -->
     <a href="/#projects" class="back-link">← Back to Projects</a>
-
   </main>
+
+  <!-- =========================================
+       FOOTER
+       ========================================= -->
 
   <footer>
     <p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p>
   </footer>
 
-  <!-- Slideshow JavaScript -->
+  <!-- =========================================
+       SLIDESHOW JAVASCRIPT
+       ========================================= -->
+  <!-- Original behavior preserved: dots, swiping, dragging and keyboard arrows. -->
   <script>
-    (() => {
+(() => {
       const viewport = document.getElementById('roombaViewport');
       const track = document.getElementById('roombaTrack');
       const dots = Array.from(
