@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lukas Kim's DIY modular bass pedalboard engineering project: five custom effects pedals, circuit prototyping, custom PCBs and a development roadmap.">
+  <title>DIY Modular Bass Pedalboard | Lukas Kim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/pedalboard-progress.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="/" class="logo">LK.</a>
+      <div class="nav-links">
+        <a href="/#about">About</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
 
+  <main class="project-page pedalboard-page">
+    <a href="/#projects" class="back-link">← Back to Projects</a>
+
+    <section class="project-intro">
+      <p class="eyebrow">AUDIO ELECTRONICS / PCB DESIGN</p>
+      <h1>DIY Modular Bass Pedalboard</h1>
+      <p class="project-lead">
+        Designing five complementary bass effects pedals from the circuit level up—
+        from breadboard experiments to custom PCBs, enclosures and an integrated pedalboard.
+      </p>
+      <div class="tags">
+        <span>Analog Electronics</span>
+        <span>TL072</span>
+        <span>KiCad (Planned)</span>
+        <span>Custom PCBs</span>
+        <span>Audio Engineering</span>
+      </div>
+    </section>
+
+    <section class="project-detail pedalboard-tracker-section" aria-labelledby="tracker-heading">
+      <div class="pedalboard-section-heading">
+        <div>
+          <p class="eyebrow">PROJECT STATUS</p>
+          <h2 id="tracker-heading">Development Tracker</h2>
+        </div>
+        <span class="pedal-live-label"><span aria-hidden="true"></span> Manually updated</span>
+      </div>
+      <div class="pedalboard-overview">
+        <div class="pedalboard-overview-top">
+          <strong id="pedalboard-summary">Loading progress…</strong>
+          <span id="pedalboard-updated">Last updated: —</span>
+        </div>
+        <div id="pedalboard-tracker"></div>
+        <p class="pedalboard-current-focus"><strong>Current focus:</strong> <span id="pedalboard-focus">TL072 preamp V1</span></p>
+      </div>
+    </section>
+
+    <section class="project-detail">
+      <h2>Project Overview</h2>
+      <p>
+        This is a long-term, modular effects system for electric bass. The goal is to create
+        a versatile setup for both warm, natural tones and more aggressive, synth-like sounds.
+        Each module will be developed separately, then assembled into a cohesive pedalboard.
+      </p>
+      <p>
+        Rather than relying on prefabricated effects boards, the plan is to design custom
+        printed circuit boards and build the hardware hands-on. The first active prototype
+        is a TL072-based clean preamp, initially built on a breadboard for testing and refinement.
+      </p>
+      <p>
+        The five modules below represent the core roadmap; chorus, delay and reverb are
+        possible future additions, not part of the initial build.
+      </p>
+    </section>
+
+    <section class="project-detail" aria-labelledby="modules-heading">
+      <div class="pedalboard-section-heading">
+        <div>
+          <p class="eyebrow">FIVE CORE MODULES</p>
+          <h2 id="modules-heading">Pedal Roadmap</h2>
+        </div>
+        <span class="pedal-small-note">Milestones update automatically</span>
+      </div>
+      <div id="pedalboard-pedals" class="pedal-modules"></div>
+    </section>
+
+    <section class="project-detail">
+      <h2>Engineering Approach</h2>
+      <div class="pedal-method-grid">
+        <div>
+          <span class="pedal-method-number">01</span>
+          <h3>Research &amp; define</h3>
+          <p>Explore circuit topologies, signal-chain requirements and controls for each effect.</p>
+        </div>
+        <div>
+          <span class="pedal-method-number">02</span>
+          <h3>Prototype &amp; measure</h3>
+          <p>Build breadboard prototypes, evaluate performance, and iterate based on testing.</p>
+        </div>
+        <div>
+          <span class="pedal-method-number">03</span>
+          <h3>Design custom PCBs</h3>
+          <p>Translate verified circuits into schematics and PCB layouts, using through-hole parts where practical.</p>
+        </div>
+        <div>
+          <span class="pedal-method-number">04</span>
+          <h3>Assemble &amp; integrate</h3>
+          <p>Solder boards, wire controls and footswitches, fit enclosures, and test the complete signal chain.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-detail">
+      <h2>Current Prototype: TL072 Preamp V1</h2>
+      <p>
+        The first development focus is a clean analog preamp for a passive bass guitar,
+        using a TL072 dual operational amplifier. The initial design explores a stable
+        reference voltage, signal amplification and basic tone-shaping controls for
+        bass, brightness and overall volume.
+      </p>
+      <p>
+        The circuit is at the breadboard prototype stage. Testing and refinement come
+        before schematic finalization, custom PCB fabrication and enclosure assembly.
+        No completed PCB or finished pedal is being claimed yet.
+      </p>
+    </section>
+
+    <section class="project-detail">
+      <h2>Development Log</h2>
+      <p>Published notes on major decisions and milestones. The log is updated manually alongside the tracker.</p>
+      <ol id="pedalboard-log" class="pedal-log"></ol>
+    </section>
+
+    <section class="project-detail">
+      <h2>Project Goals</h2>
+      <div class="tags">
+        <span>Preserve low-end clarity</span>
+        <span>Versatile worship tones</span>
+        <span>Modular signal chain</span>
+        <span>Hands-on PCB design</span>
+        <span>Serviceable hardware</span>
+      </div>
+      <p class="pedalboard-disclaimer">
+        This page documents a work in progress. Completion statuses reflect milestones recorded
+        in the project tracker rather than a finished commercial product.
+      </p>
+    </section>
+
+    <a href="/#projects" class="back-link">← Back to Projects</a>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p>
+  </footer>
+</body>
+</html>
