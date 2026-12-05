@@ -760,3 +760,77 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   .pedal-progress-fill { transition: none; }
 }
+
+
+/* =========================================
+   PEDALBOARD MILESTONE CHECKLIST FIX
+   ========================================= */
+
+.pedal-milestones {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pedal-milestones .milestone {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.milestone-icon {
+  color: var(--accent);
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.milestone-title {
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.milestone-status {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  line-height: 1.8;
+}
+
+.milestone-done .milestone-icon {
+  color: #4C9A80;
+}
+
+.milestone-done .milestone-title {
+  color: var(--muted);
+}
+
+.milestone-active {
+  border-color: var(--accent) !important;
+  background: #EFF7FC !important;
+}
+
+.milestone-active .milestone-icon,
+.milestone-active .milestone-status {
+  color: #355872;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .pedal-milestones .milestone {
+    grid-template-columns: 20px minmax(0, 1fr);
+  }
+
+  .milestone-status {
+    grid-column: 2;
+  }
+}
