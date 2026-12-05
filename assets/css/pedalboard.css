@@ -1,0 +1,86 @@
+/* =========================================
+   PEDALBOARD DEVELOPMENT METRO
+   ========================================= */
+.pedal-metro-page { max-width:1120px; }
+.pedal-metro-page .project-intro { margin-bottom:30px; }
+.pedal-metro-page .project-intro h1 { max-width:850px; }
+.pedal-metro-page .project-lead { max-width:760px; font-size:17px; }
+.pedal-metro-page .tags { margin-top:18px; }
+.metro-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:28px 0 50px; }
+.metro-stat, .metro-map, .metro-workbench-content, .metro-log-card { background:var(--surface); border:1px solid var(--border); border-radius:15px; }
+.metro-stat { padding:23px; min-width:0; }
+.metro-kicker { font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.05em; text-transform:uppercase; margin:0; }
+.metro-stat-value { font-family:'Space Grotesk',Arial,sans-serif; font-weight:700; font-size:29px; line-height:1.25; margin:9px 0 0; }
+.metro-stat-text { font-size:19px; }
+.metro-sub { color:var(--muted); font-size:12px; margin:6px 0 0; }
+.metro-progress-track { height:6px; border-radius:20px; background:#36363B; overflow:hidden; margin-top:16px; }
+.metro-progress-track span { display:block; height:100%; border-radius:inherit; background:var(--text); transition:width .3s; }
+.metro-section { margin:0 0 52px; }
+.metro-section-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+.metro-section-head h2 { margin:0; font-size:29px; }
+.metro-section-head > span { font-size:12px; color:var(--muted); }
+.metro-map { padding:26px 28px 16px; }
+.metro-map-head { display:flex; justify-content:space-between; gap:18px; align-items:center; flex-wrap:wrap; }
+.metro-map-head h3 { margin:0; font-size:18px; }
+.metro-legend { display:flex; flex-wrap:wrap; gap:16px; font-size:11px; color:var(--muted); }
+.metro-legend-dot { display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; border:2px solid #72747D; border-radius:50%; background:#1E1E21; }
+.metro-legend-dot.metro-done { background:var(--text); border-color:var(--text); }
+.metro-legend-dot.metro-now { border:3px solid #ED985E; }
+.metro-map-scroll { overflow-x:auto; overflow-y:hidden; margin-top:23px; padding-bottom:12px; }
+.metro-map-inner { min-width:825px; }
+.metro-label-row { display:grid; grid-template-columns:175px repeat(7,minmax(0,1fr)); align-items:end; margin-bottom:12px; }
+.metro-label-row span { color:#B7BDC6; font-size:10px; text-align:center; line-height:1.4; }
+.metro-lines { display:flex; flex-direction:column; gap:18px; }
+.metro-line { display:grid; grid-template-columns:175px minmax(0,1fr); align-items:center; min-height:49px; }
+.metro-line-label { display:flex; align-items:center; gap:10px; color:var(--text); font-size:13px; font-weight:700; white-space:nowrap; }
+.metro-line-number { display:grid; place-items:center; flex:0 0 30px; width:30px; height:30px; background:var(--metro-line); color:white; border-radius:9px; font-size:12px; }
+.metro-route { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); align-items:center; position:relative; min-height:45px; }
+.metro-route::before { content:""; position:absolute; height:6px; left:7.142857%; right:7.142857%; top:calc(50% - 3px); background:var(--metro-line); border-radius:12px; opacity:.9; }
+.metro-stop { position:relative; z-index:1; justify-self:center; width:21px; height:21px; appearance:none; padding:0; border:4px solid var(--metro-line); background:#1E1E21; border-radius:50%; cursor:pointer; transition:transform .15s,box-shadow .15s; }
+.metro-stop:hover, .metro-stop:focus-visible { transform:scale(1.22); }
+.metro-stop:focus-visible { outline:2px solid var(--text); outline-offset:4px; }
+.metro-stop-done { background:var(--metro-line); }
+.metro-stop-active { width:29px; height:29px; border-width:7px; box-shadow:0 0 0 5px rgba(237,152,94,.22); }
+.metro-stop-selected { box-shadow:0 0 0 5px rgba(121,184,212,.26); }
+.metro-map-foot { display:flex; justify-content:space-between; align-items:center; gap:14px; border-top:1px solid var(--border); padding-top:14px; font-size:12px; color:var(--muted); }
+.metro-map-foot p { margin:0; }
+.metro-map-foot strong { color:var(--text); }
+.metro-map-foot > span { flex-shrink:0; }
+.metro-workbench { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+.metro-workbench img { width:100%; height:390px; display:block; object-fit:cover; object-position:center 54%; border-radius:14px; }
+.metro-workbench-content { padding:28px; display:flex; flex-direction:column; justify-content:center; }
+.metro-success { align-self:flex-start; color:#9FE2BF; background:#1B3B30; font-size:11px; font-weight:700; border-radius:30px; padding:6px 11px; }
+.metro-workbench-content h3 { font-size:27px; margin:15px 0 7px; }
+.metro-workbench-content p { color:var(--muted); font-size:14px; line-height:1.75; margin:0 0 14px; }
+.metro-chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:10px; }
+.metro-chips span { font-size:11px; font-weight:600; color:var(--text); background:#292A2E; text-align:center; border-radius:7px; padding:10px 5px; }
+.metro-workbench-bottom { display:flex; justify-content:space-between; gap:10px; border-top:1px solid var(--border); margin-top:25px; padding-top:17px; font-size:12px; }
+.metro-workbench-bottom span { color:var(--muted); }
+.metro-log { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.metro-log-card { padding:23px; }
+.metro-log-card time { color:var(--accent); font-size:11px; font-weight:700; }
+.metro-log-card h3 { font-size:17px; margin:8px 0; }
+.metro-log-card p { font-size:13px; color:var(--muted); line-height:1.65; margin:0; }
+.metro-footnote { text-align:center; font-size:12px; color:var(--muted); margin:30px 0 55px; }
+@media(max-width:760px) {
+  .metro-stats { grid-template-columns:1fr; gap:10px; }
+  .metro-stat { padding:18px; }
+  .metro-section-head h2 { font-size:25px; }
+  .metro-map { padding:18px; }
+  .metro-workbench { grid-template-columns:1fr; }
+  .metro-workbench img { height:350px; }
+  .metro-log { grid-template-columns:1fr; }
+  .metro-map-foot { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .metro-stop, .metro-progress-track span { transition:none; }
+}
+
+/* Dark-theme contrast polish; scoped to the pedalboard page only. */
+.pedal-metro-page .metro-legend-dot.metro-now { background:#1E1E21; }
+.pedal-metro-page .metro-stop { background:#1E1E21; }
+.pedal-metro-page .metro-stop-done { background:var(--metro-line); }
+.pedal-metro-page .metro-stop-active { background:#ED985E; }
+.pedal-metro-page .metro-map-scroll:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.pedal-metro-page .metro-workbench img { background:#202024; }
+.pedal-metro-page .metro-line-number { color:#FFFFFF; }
