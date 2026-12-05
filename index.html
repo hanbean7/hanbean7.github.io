@@ -5,363 +5,210 @@
 
 <head>
   <meta charset="UTF-8">
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
-
-  <meta name="description"
-        content="Lukas Kim's Mechatronics Engineering portfolio featuring robotics, embedded systems, and electronics projects.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lukas Kim's Mechatronics Engineering portfolio featuring robotics, embedded systems, and electronics projects.">
   <title>Lukas Kim | Engineering Portfolio</title>
 
   <!-- Google Fonts -->
-  <link rel="preconnect"
-        href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="preconnect"
-        href="https://fonts.gstatic.com"
-        crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet">
-
-  <!-- Custom CSS -->  
-  <!-- Main website styling -->
-  <link rel="stylesheet"
-        href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
-  
-  <!-- Homepage project thumbnails -->
-  <link rel="stylesheet"
-        href="/assets/css/homepage-thumbnails.css?v={{ site.time | date: '%s' }}">
-
-
+  <!-- Global theme: change colours only in assets/css/style.css -->
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+  <!-- Homepage thumbnails -->
+  <link rel="stylesheet" href="/assets/css/homepage-thumbnails.css?v={{ site.time | date: '%s' }}">
+  <!-- Currently Building section only -->
+  <link rel="stylesheet" href="/assets/css/currently-building.css?v={{ site.time | date: '%s' }}">
 </head>
 
 <body>
-
-  <!-- ==========================
+  <!-- =========================================
        NAVIGATION
-       ========================== -->
-
+       ========================================= -->
   <header>
     <nav class="navbar" aria-label="Main navigation">
-
       <a href="#home" class="logo">LK.</a>
-
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </div>
-
     </nav>
   </header>
 
-
   <main>
-
-    <!-- ==========================
-         HERO SECTION
-         ========================== -->
-
+    <!-- =========================================
+         HERO
+         ========================================= -->
     <section id="home" class="hero">
-
-      <p class="eyebrow">
-        MECHATRONICS ENGINEERING STUDENT
-      </p>
-
-      <h1>
-        Hi, I'm <span>Lukas Kim.</span>
-      </h1>
-
-      <h2>
-        Building at the intersection of
-        hardware and software.
-      </h2>
-
+      <p class="eyebrow">MECHATRONICS ENGINEERING STUDENT</p>
+      <h1>Hi, I'm <span>Lukas Kim.</span></h1>
+      <h2>Building at the intersection of hardware and software.</h2>
       <p>
-        I'm a second-year Mechatronics Engineering student
-        at Toronto Metropolitan University, interested in
-        robotics, autonomous systems, and embedded programming.
+        I'm a second-year Mechatronics Engineering student at Toronto Metropolitan
+        University, interested in robotics, autonomous systems, and embedded programming.
       </p>
-
       <div class="hero-buttons">
-
-        <a href="#projects" class="btn primary">
-          View My Projects
-        </a>
-
-        <a href="#contact" class="btn secondary">
-          Get in Touch
-        </a>
-
-        <!-- Download Resume -->
-        <a href="/assets/resume/resume.pdf"
-           class="btn secondary"
-           download="resume.pdf">
+        <a href="#projects" class="btn primary">View My Projects</a>
+        <a href="#contact" class="btn secondary">Get in Touch</a>
+        <!-- Existing resume link preserved -->
+        <a href="/assets/resume/resume.pdf" class="btn secondary" download="resume.pdf">
           ↓ Download Resume
         </a>
-
       </div>
-
     </section>
 
-
-    <!-- ==========================
-         ABOUT SECTION
-         ========================== -->
-
+    <!-- =========================================
+         ABOUT ME
+         ========================================= -->
     <section id="about" class="section">
-
-      <p class="eyebrow">
-        GET TO KNOW ME
-      </p>
-
+      <p class="eyebrow">GET TO KNOW ME</p>
       <h2>About Me</h2>
-
       <p>
-        I enjoy developing practical projects that combine programming, electronics, and mechanical 
-        engineering. Through academic and personal projects, I'm building experience in C++, Arduino, 
-        CAD, and circuit design.
+        I enjoy developing practical projects that combine programming, electronics,
+        and mechanical engineering. Through academic and personal projects, I'm building
+        experience in C++, Arduino, CAD, and circuit design.
       </p>
-
       <p>
-        I'm interested in internship and co-op opportunities where I can contribute to engineering projects 
-        and continue developing my technical skills.
+        I'm interested in internship and co-op opportunities where I can contribute to
+        engineering projects and continue developing my technical skills.
       </p>
-      
       <p>
-        Outside of engineering, I enjoy playing volleyball, going to the gym, and playing a variety of 
-        musical instruments. These hobbies help me stay active, creative, and balanced.
+        Outside of engineering, I enjoy playing volleyball, going to the gym, and playing
+        a variety of musical instruments. These hobbies help me stay active, creative, and balanced.
       </p>
-
     </section>
 
+    <!-- =========================================
+         CURRENTLY BUILDING
+         Edit only the title, description, status, image and link
+         inside this section when your active project changes.
+         ========================================= -->
+    <section id="currently-building" class="section current-build-section" aria-labelledby="current-build-heading">
+      <p class="eyebrow">WORK IN PROGRESS</p>
+      <h2 id="current-build-heading">Currently Building</h2>
 
-    <!-- ==========================
-         PROJECTS SECTION
-         ========================== -->
+      <article class="current-build-card">
+        <!-- Actual prototype photo, already uploaded to GitHub -->
+        <a class="current-build-image" href="/projects/pedalboard.html" aria-label="View DIY Modular Bass Pedalboard project">
+          <img src="/assets/images/preamp-v1.jpg"
+               alt="TL072 V1 bass preamplifier breadboard prototype"
+               loading="lazy">
+        </a>
 
+        <div class="current-build-content">
+          <span class="current-build-status"><span class="current-build-status-dot" aria-hidden="true"></span> Active project</span>
+          <p class="current-build-category">AUDIO ELECTRONICS / PCB DEVELOPMENT</p>
+          <h3>DIY Modular Bass Pedalboard</h3>
+          <p>Preamp V1 is working on the breadboard. Next: circuit refinement and custom PCB design.</p>
+          <div class="current-build-meta">
+            <span>✓ Functional prototype</span>
+            <span>5-pedal roadmap</span>
+          </div>
+          <a class="current-build-link" href="/projects/pedalboard.html">
+            Explore the build <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================
+         FEATURED PROJECTS
+         ========================================= -->
     <section id="projects" class="section">
-
-      <p class="eyebrow">
-        MY WORK
-      </p>
-
+      <p class="eyebrow">MY WORK</p>
       <h2>Featured Projects</h2>
-
       <div class="project-grid">
-
         <!-- Project 1: Roomba Simulator -->
-
         <article class="project-card">
           <a class="project-thumbnail" href="/projects/roomba.html" aria-label="View robotic vacuum simulator project">
             <img src="/assets/images/roomba-simulator1.png" alt="Screenshot of the C++ robotic vacuum simulator" loading="lazy">
             <span class="thumbnail-caption">SOFTWARE / ROBOTICS</span>
           </a>
-
-
-          <p class="project-type">
-            SOFTWARE / ROBOTICS
-          </p>
-
-          <h3>
-            C++ Robotic Vacuum Simulator
-          </h3>
-
+          <p class="project-type">SOFTWARE / ROBOTICS</p>
+          <h3>C++ Robotic Vacuum Simulator</h3>
           <p>
-            Developed a C++ robotic vacuum simulator featuring
-            BFS pathfinding, 2-opt route optimization, and
-            animated cleaning coverage across five room layouts.
+            Developed a C++ robotic vacuum simulator featuring BFS pathfinding,
+            2-opt route optimization, and animated cleaning coverage across five room layouts.
           </p>
-          
           <div class="tags">
-            <span>C++</span>
-            <span>BFS</span>
-            <span>2-opt</span>
-            <span>Windows API</span>
+            <span>C++</span><span>BFS</span><span>2-opt</span><span>Windows API</span>
           </div>
-
-          <a href="/projects/roomba.html"
-             class="project-link">
-            View Project →
-          </a>
-
+          <a href="/projects/roomba.html" class="project-link">View Project →</a>
         </article>
 
-
         <!-- Project 2: Arduino -->
-
         <article class="project-card">
           <div class="project-thumbnail project-thumbnail-illustration" role="img" aria-label="Stylized Arduino microcontroller circuit illustration">
             <img src="/assets/images/arduino-circuit.svg" alt="" loading="lazy">
             <span class="thumbnail-caption">EMBEDDED SYSTEMS</span>
           </div>
-
-
-          <p class="project-type">
-            EMBEDDED SYSTEMS
-          </p>
-
-          <h3>
-            Arduino Electronics Projects
-          </h3>
-
+          <p class="project-type">EMBEDDED SYSTEMS</p>
+          <h3>Arduino Electronics Projects</h3>
           <p>
-            Hands-on electronics experiments involving
-            digital and analog inputs, PWM, breadboarding,
-            and microcontroller programming.
+            Hands-on electronics experiments involving digital and analog inputs,
+            PWM, breadboarding, and microcontroller programming.
           </p>
-
           <div class="tags">
-            <span>Arduino</span>
-            <span>C/C++</span>
-            <span>Electronics</span>
+            <span>Arduino</span><span>C/C++</span><span>Electronics</span>
           </div>
-
         </article>
 
-
         <!-- Project 3: Modular Bass Pedalboard -->
-
         <article class="project-card">
           <a class="project-thumbnail" href="/projects/pedalboard.html" aria-label="View modular bass pedalboard project">
             <img src="/assets/images/preamp-v1.jpg" alt="TL072 bass preamp V1 working breadboard prototype" loading="lazy">
             <span class="thumbnail-caption">AUDIO ELECTRONICS</span>
           </a>
-
-
-          <p class="project-type">
-            AUDIO ELECTRONICS / PCB DESIGN
-          </p>
-
-          <h3>
-            DIY Modular Bass Pedalboard
-          </h3>
-
+          <p class="project-type">AUDIO ELECTRONICS / PCB DESIGN</p>
+          <h3>DIY Modular Bass Pedalboard</h3>
           <p>
-            Developing five custom bass effects pedals from a
-            TL072 preamp breadboard prototype to planned custom
-            PCBs with a published engineering roadmap and progress tracker.
+            Developing five custom bass effects pedals from a TL072 preamp breadboard
+            prototype to planned custom PCBs with a published engineering roadmap and progress tracker.
           </p>
-
           <div class="tags">
-            <span>Analog Circuits</span>
-            <span>TL072</span>
-            <span>Custom PCBs</span>
+            <span>Analog Circuits</span><span>TL072</span><span>Custom PCBs</span>
           </div>
-
-          <a href="/projects/pedalboard.html"
-             class="project-link">
-            View Project →
-          </a>
-
+          <a href="/projects/pedalboard.html" class="project-link">View Project →</a>
         </article>
-
       </div>
-
     </section>
 
-
-    <!-- ==========================
+    <!-- =========================================
          TECHNICAL SKILLS
-         ========================== -->
-
+         ========================================= -->
     <section id="skills" class="section">
-
-      <p class="eyebrow">
-        WHAT I WORK WITH
-      </p>
-
+      <p class="eyebrow">WHAT I WORK WITH</p>
       <h2>Technical Skills</h2>
-
       <div class="skills-grid">
-
-        <div>
-          <h3>Programming</h3>
-          <p>
-            C++, Arduino, Object-Oriented Programming
-          </p>
-        </div>
-
-        <div>
-          <h3>Electronics</h3>
-          <p>
-            Analog Circuits, Breadboarding, PWM
-          </p>
-        </div>
-
-        <div>
-          <h3>Engineering Design</h3>
-          <p>
-            SolidWorks, AutoCAD, Technical Drawings
-          </p>
-        </div>
-
-        <div>
-          <h3>Development Tools</h3>
-          <p>
-            Visual Studio Code, GCC, GitHub
-          </p>
-        </div>
-
+        <div><h3>Programming</h3><p>C++, Arduino, Object-Oriented Programming</p></div>
+        <div><h3>Electronics</h3><p>Analog Circuits, Breadboarding, PWM</p></div>
+        <div><h3>Engineering Design</h3><p>SolidWorks, AutoCAD, Technical Drawings</p></div>
+        <div><h3>Development Tools</h3><p>Visual Studio Code, GCC, GitHub</p></div>
       </div>
-
     </section>
 
-
-    <!-- ==========================
-         CONTACT SECTION
-         ========================== -->
-
+    <!-- =========================================
+         CONTACT
+         ========================================= -->
     <section id="contact" class="section contact">
-
-      <p class="eyebrow">
-        LET'S CONNECT
-      </p>
-
+      <p class="eyebrow">LET'S CONNECT</p>
       <h2>Get in Touch</h2>
-
-      <p>
-        Interested in connecting about robotics,
-        embedded systems, or engineering opportunities?
-      </p>
-
+      <p>Interested in connecting about robotics, embedded systems, or engineering opportunities?</p>
       <div class="hero-buttons">
-
         <a href="https://www.linkedin.com/in/lukashkim/"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn primary">
-          LinkedIn
-        </a>
-
+           target="_blank" rel="noopener noreferrer" class="btn primary">LinkedIn</a>
         <a href="https://github.com/hanbean7"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn secondary">
-          GitHub
-        </a>
-
+           target="_blank" rel="noopener noreferrer" class="btn secondary">GitHub</a>
       </div>
-
     </section>
-
   </main>
 
-
-  <!-- ==========================
+  <!-- =========================================
        FOOTER
-       ========================== -->
-
-  <footer>
-    <p>
-      &copy; 2026 Lukas Kim.
-      Built with GitHub Pages.
-    </p>
-  </footer>
-
+       ========================================= -->
+  <footer><p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p></footer>
 </body>
 </html>
