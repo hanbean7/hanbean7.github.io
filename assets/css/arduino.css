@@ -1,0 +1,44 @@
+/* Arduino page only. All theme colours come from style.css :root. */
+.arduino-page .arduino-intro { margin-bottom: 42px; }
+.arduino-overview { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0, .9fr); border:1px solid var(--border); border-radius:14px; background:var(--surface); overflow:hidden; }
+.arduino-overview-graphic { position:relative; min-height:260px; background:var(--image-bg); }
+.arduino-overview-graphic img { display:block; width:100%; height:100%; min-height:260px; object-fit:cover; }
+.arduino-art-caption { position:absolute; bottom:12px; left:12px; right:12px; padding:6px 10px; background:var(--surface); border:1px solid var(--border); border-radius:6px; font-size:11px; color:var(--muted); width:fit-content; }
+.arduino-overview-content { padding:clamp(24px,4vw,38px); display:flex; flex-direction:column; justify-content:center; gap:13px; }
+.arduino-kicker { margin:0; font-size:11px; font-weight:700; letter-spacing:2px; color:var(--accent-dark); }
+.arduino-big-number { display:flex; align-items:baseline; gap:12px; margin:0; color:var(--text); }
+.arduino-big-number strong { font:700 clamp(48px,6vw,68px)/1 'Space Grotesk',sans-serif; }
+.arduino-big-number span { font-size:15px; font-weight:600; }
+.arduino-overview-note, .arduino-muted { color:var(--muted); margin:0; line-height:1.7; font-size:14px; }
+.arduino-mini-track { display:grid; grid-template-columns:repeat(7,1fr); gap:7px; margin:5px 0 0; }
+.arduino-mini-track span { height:9px; border-radius:99px; background:var(--border); }
+.arduino-mini-track .is-done { background:var(--success); }
+.arduino-section { margin:70px 0; }
+.arduino-section-title { display:flex; justify-content:space-between; align-items:end; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+.arduino-section-title .eyebrow { margin:0 0 6px; }
+.arduino-section-title h2 { font-size:30px; margin:0; }
+.arduino-small-label { color:var(--muted); font-size:12px; }
+.arduino-experiment-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.arduino-experiment { min-width:0; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.arduino-experiment summary { cursor:pointer; list-style:none; display:grid; grid-template-columns:auto 1fr auto auto; align-items:center; gap:12px; padding:20px; min-height:100px; }
+.arduino-experiment summary::-webkit-details-marker { display:none; }
+.arduino-experiment-number { font:700 24px 'Space Grotesk',sans-serif; color:var(--accent); }
+.arduino-experiment-title { color:var(--text); font-weight:650; font-size:16px; line-height:1.3; }
+.arduino-done { font-size:11px; color:var(--text); padding:4px 8px; border-radius:20px; border:1px solid var(--border); background:var(--success-bg); white-space:nowrap; }
+.arduino-expand { font-size:22px; color:var(--accent-dark); }
+.arduino-experiment[open] .arduino-expand { transform:rotate(45deg); }
+.arduino-experiment summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.arduino-experiment-detail { border-top:1px solid var(--border); margin:0 20px; padding:10px 0 20px; }
+.arduino-experiment-detail p { color:var(--muted); font-size:14px; line-height:1.7; }
+.arduino-facts { display:flex; flex-wrap:wrap; gap:8px; }
+.arduino-facts span { background:var(--tag-bg); border:1px solid var(--border); padding:5px 9px; border-radius:5px; font-size:12px; }
+.arduino-roadmap { padding:0; margin:0; list-style:none; border:1px solid var(--border); background:var(--surface); border-radius:12px; }
+.arduino-roadmap li { display:flex; gap:16px; align-items:center; padding:22px; border-bottom:1px solid var(--border); }
+.arduino-roadmap li:last-child { border-bottom:0; }
+.arduino-roadmap li div { flex:1; }
+.arduino-roadmap li strong { color:var(--text); }
+.arduino-roadmap li p { color:var(--muted); font-size:13px; margin:4px 0 0; }
+.arduino-roadmap-point { flex:0 0 15px; width:15px; height:15px; border:3px solid var(--accent); border-radius:50%; }
+.arduino-planned { color:var(--muted); font-size:12px; }
+@media(max-width:768px) { .arduino-overview,.arduino-experiment-grid { grid-template-columns:1fr; } .arduino-overview-graphic,.arduino-overview-graphic img { min-height:0; height:260px; } .arduino-section { margin:54px 0; } .arduino-experiment summary { padding:16px; gap:9px; } .arduino-experiment-title { font-size:15px; } }
+@media(max-width:420px) { .arduino-experiment summary { grid-template-columns:auto 1fr auto; } .arduino-done { display:none; } }
