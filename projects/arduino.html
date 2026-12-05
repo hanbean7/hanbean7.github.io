@@ -1,0 +1,108 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Page information -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arduino electronics experiments by Lukas Kim: digital I/O, analog inputs, PWM, and buzzer control using an Elegoo UNO R3.">
+  <title>Arduino Electronics Projects | Lukas Kim</title>
+
+  <!-- Fonts and shared visual theme -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" href="/assets/css/arduino.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <!-- Shared navigation -->
+  <header>
+    <nav class="navbar" aria-label="Main navigation">
+      <a href="/" class="logo">LK.</a>
+      <div class="nav-links">
+        <a href="/#about">About</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#skills">Skills</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="project-page arduino-page">
+    <a href="/#projects" class="back-link">← Back to Projects</a>
+
+    <!-- 1. Intro -->
+    <section class="project-intro arduino-intro">
+      <p class="eyebrow">EMBEDDED SYSTEMS / ELECTRONICS</p>
+      <h1>Arduino Electronics Projects</h1>
+      <p class="project-lead">Small circuits. Practical experiments. Building a foundation in microcontroller programming and electronics.</p>
+      <div class="tags" aria-label="Technologies">
+        <span>Elegoo UNO R3</span><span>Arduino C/C++</span><span>Breadboarding</span><span>Digital / Analog I/O</span>
+      </div>
+    </section>
+
+    <!-- 2. Summary and visual: illustration, not a photo -->
+    <section class="arduino-overview" aria-label="Project snapshot">
+      <div class="arduino-overview-graphic">
+        <img src="/assets/images/arduino-circuit.svg" alt="Illustration of a microcontroller circuit board; not a photograph of a completed experiment" loading="eager">
+        <span class="arduino-art-caption">Illustration · Replace with a build photo later</span>
+      </div>
+      <div class="arduino-overview-content">
+        <p class="arduino-kicker">EXPERIMENT TRACKER</p>
+        <p class="arduino-big-number"><strong>4</strong><span>completed experiments</span></p>
+        <p class="arduino-overview-note">Inputs, outputs, PWM and sound — tested one circuit at a time.</p>
+        <div class="arduino-mini-track" role="img" aria-label="Four completed experiments and three planned next steps">
+          <span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span></span><span></span><span></span>
+        </div>
+        <p class="arduino-muted">Next: sensors and display modules</p>
+      </div>
+    </section>
+
+    <!-- 3. Completed experiments: click to expand each card -->
+    <section class="arduino-section" aria-labelledby="completed-heading">
+      <div class="arduino-section-title">
+        <div><p class="eyebrow">BUILT &amp; TESTED</p><h2 id="completed-heading">Experiments</h2></div>
+        <span class="arduino-small-label">Select a card to explore</span>
+      </div>
+      <div class="arduino-experiment-grid">
+        <details class="arduino-experiment">
+          <summary><span class="arduino-experiment-number">01</span><span class="arduino-experiment-title">Button-Controlled LED</span><span class="arduino-done">Complete</span><span class="arduino-expand" aria-hidden="true">+</span></summary>
+          <div class="arduino-experiment-detail"><p>Used a pushbutton to control an LED through a digital input.</p><div class="arduino-facts"><span>Button: D2</span><span>Digital I/O</span></div></div>
+        </details>
+        <details class="arduino-experiment">
+          <summary><span class="arduino-experiment-number">02</span><span class="arduino-experiment-title">Potentiometer Input</span><span class="arduino-done">Complete</span><span class="arduino-expand" aria-hidden="true">+</span></summary>
+          <div class="arduino-experiment-detail"><p>Read a changing voltage through the Arduino's analog-to-digital converter.</p><div class="arduino-facts"><span>Analog: A0</span><span>ADC</span></div></div>
+        </details>
+        <details class="arduino-experiment">
+          <summary><span class="arduino-experiment-number">03</span><span class="arduino-experiment-title">PWM LED Brightness</span><span class="arduino-done">Complete</span><span class="arduino-expand" aria-hidden="true">+</span></summary>
+          <div class="arduino-experiment-detail"><p>Varied LED brightness using pulse-width modulation.</p><div class="arduino-facts"><span>PWM: D6</span><span>Output control</span></div></div>
+        </details>
+        <details class="arduino-experiment">
+          <summary><span class="arduino-experiment-number">04</span><span class="arduino-experiment-title">Buzzer Tones</span><span class="arduino-done">Complete</span><span class="arduino-expand" aria-hidden="true">+</span></summary>
+          <div class="arduino-experiment-detail"><p>Generated tones with a buzzer to explore timed output signals.</p><div class="arduino-facts"><span>tone()</span><span>Audio output</span></div></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 4. Planned steps are separate from completed work -->
+    <section class="arduino-section" aria-labelledby="next-heading">
+      <div class="arduino-section-title"><div><p class="eyebrow">WHAT'S NEXT</p><h2 id="next-heading">Development Roadmap</h2></div></div>
+      <ol class="arduino-roadmap">
+        <li><span class="arduino-roadmap-point" aria-hidden="true"></span><div><strong>Ultrasonic Distance Sensor</strong><p>Measure distance using an ultrasonic module.</p></div><span class="arduino-planned">Planned</span></li>
+        <li><span class="arduino-roadmap-point" aria-hidden="true"></span><div><strong>LCD Text Display</strong><p>Display sensor readings and system messages.</p></div><span class="arduino-planned">Planned</span></li>
+        <li><span class="arduino-roadmap-point" aria-hidden="true"></span><div><strong>Light Sensor Threshold</strong><p>Use an LDR reading to trigger an output.</p></div><span class="arduino-planned">Planned</span></li>
+      </ol>
+    </section>
+
+    <!-- 5. Closing note -->
+    <section class="project-detail">
+      <h2>Why I'm Building These</h2>
+      <p>Each experiment isolates one embedded-systems concept before combining components into more complex projects.</p>
+    </section>
+    <a href="/#projects" class="back-link">← Back to Projects</a>
+  </main>
+  <footer><p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p></footer>
+</body>
+</html>
