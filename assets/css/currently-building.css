@@ -1,41 +1,68 @@
 /* =========================================
    HOMEPAGE — CURRENTLY BUILDING
-   Layout-only: all colors come from style.css
+   All colours inherited from the shared palette in style.css.
+   No site-wide layout overrides.
    ========================================= */
 
-.current-build {
-  padding-top: 34px;
-  padding-bottom: 66px;
+/* Slightly tighter gap above Featured Projects without touching other sections. */
+.current-build-section {
+  padding-top: 68px;
+  padding-bottom: 68px;
 }
 
-.current-build-header {
+.current-build-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.current-build-image {
+  display: block;
+  min-height: 300px;
+  overflow: hidden;
+  background: var(--image-bg, var(--tag-bg));
+}
+
+.current-build-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.current-build-image:hover img { transform: scale(1.035); }
+
+.current-build-content {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 40px);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.current-build-header .eyebrow {
-  margin: 0;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
 }
 
 .current-build-status {
   display: inline-flex;
-  gap: 8px;
   align-items: center;
+  gap: 8px;
   border: 1px solid var(--border);
-  background: var(--surface);
   border-radius: 99px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   font-size: 12px;
   font-weight: 600;
   color: var(--text);
+  background: var(--tag-bg);
 }
 
-.current-build-status::before {
-  content: "";
+.current-build-status-dot {
   display: inline-block;
   width: 8px;
   height: 8px;
@@ -43,95 +70,60 @@
   background: var(--success);
 }
 
-.current-build-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.85fr);
-  min-height: 270px;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-
-.current-build-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: clamp(24px, 4vw, 46px);
-  min-width: 0;
-}
-
-.current-build-subtitle {
-  color: var(--accent-dark);
-  font-size: 12px;
+.current-build-category {
+  margin: 8px 0 0;
+  color: var(--accent-dark, var(--accent));
+  font-size: 11px;
+  letter-spacing: 1.4px;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin: 0 0 12px;
 }
 
-.current-build-title {
-  color: var(--text);
-  font-size: clamp(26px, 3vw, 38px);
-  line-height: 1.2;
-  margin: 0 0 14px;
+.current-build-content h3 {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.25;
+  margin: 0;
 }
 
-.current-build-description {
+.current-build-content > p:not(.current-build-category) {
   color: var(--muted);
-  max-width: 480px;
-  font-size: 15px;
   line-height: 1.75;
-  margin: 0 0 22px;
+  margin: 0;
+  max-width: 440px;
+  font-size: 14px;
+}
+
+.current-build-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 6px;
+}
+
+.current-build-meta span {
+  background: var(--tag-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
 }
 
 .current-build-link {
-  color: var(--accent-dark);
-  font-weight: 700;
+  display: inline-block;
+  color: var(--accent-dark, var(--accent));
   font-size: 14px;
-  text-decoration: none;
+  font-weight: 700;
+  padding-top: 5px;
+}
+.current-build-link:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .current-build-section { padding-top: 55px; padding-bottom: 55px; }
+  .current-build-card { grid-template-columns: 1fr; }
+  .current-build-image, .current-build-image img { min-height: 0; height: 250px; }
+  .current-build-content { padding: 24px; }
 }
 
-.current-build-link:hover,
-.current-build-link:focus-visible {
-  text-decoration: underline;
-}
-
-.current-build-photo {
-  display: block;
-  min-height: 270px;
-  background: var(--image-bg);
-  overflow: hidden;
-}
-
-.current-build-photo img {
-  width: 100%;
-  height: 100%;
-  min-height: 270px;
-  display: block;
-  object-fit: cover;
-  object-position: center 52%;
-}
-
-@media (max-width: 700px) {
-  .current-build {
-    padding-top: 24px;
-    padding-bottom: 50px;
-  }
-  .current-build-card {
-    grid-template-columns: 1fr;
-  }
-  .current-build-photo {
-    order: -1;
-    min-height: 210px;
-    max-height: 270px;
-  }
-  .current-build-photo img {
-    height: 240px;
-    min-height: 0;
-  }
-  .current-build-body {
-    padding: 26px;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .current-build-image img { transition: none; }
 }
