@@ -13,7 +13,7 @@
  */
 
 const pedalboardData = {
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-03",
 
   currentFocus:
     "TL072 clean preamp V1 — breadboard testing and refinement",
