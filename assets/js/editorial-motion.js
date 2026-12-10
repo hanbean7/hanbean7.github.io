@@ -75,43 +75,36 @@
   }
 })();
 
-/* Coordinated reveals: prepare offscreen groups, then reveal on entry. */
+/* Motion is decorative only: never conceal project content or controls. */
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.CSS || !CSS.supports('clip-path','inset(0)')) return;
-  const targets = Array.from(document.querySelectorAll(
-    '.editorial-home .current-build-card, .editorial-home #projects .project-card, .editorial-home .section > .editorial-label, .editorial-home .section > h2, .editorial-project main h2, .editorial-footer-name'
-  ));
+  if (!('IntersectionObserver' in window)) return;
+  const lines = document.querySelectorAll('.editorial-home .section > .editorial-label .editorial-rule');
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (motion.matches) continue;
+      if (entry.isIntersecting) entry.target.classList.add('editorial-line-entered');
+      else if (entry.boundingClientRect.bottom < 0 || entry.boundingClientRect.top > innerHeight)
+        entry.target.classList.remove('editorial-line-entered');
+    }
+  }, {rootMargin:'0px 0px -8% 0px'});
+  lines.forEach(el => observer.observe(el));
+})();
+
+/* Reading progress is visual only; no layout changes. */
+(() => {
+  const bar = document.querySelector('.editorial-reading-progress');
+  if (!bar) return;
   let frame = 0;
-  let initialized = false;
-  const root = document.documentElement;
   function update() {
     frame = 0;
-    const height = root.clientHeight;
-    const restoring = root.classList.contains('editorial-restoring-scroll');
-    const rects = targets.map(el => el.getBoundingClientRect());
-    targets.forEach((el,i) => {
-      const rect = rects[i];
-      const visible = rect.bottom > 0 && rect.top < height;
-      const outside = rect.bottom < -24 || rect.top > height + 24;
-      const entry = rect.bottom > height * .06 && rect.top < height * .92;
-      const state = el.dataset.revealState;
-      const focused = el.contains(document.activeElement);
-      el.dataset.editorialReveal = el.matches('.project-card,.current-build-card') ? 'group' : 'heading';
-      if (motion.matches || focused) el.dataset.revealState = 'instant';
-      else if (!initialized || restoring) el.dataset.revealState = visible ? 'instant' : 'hidden';
-      else if (outside) el.dataset.revealState = 'hidden';
-      else if (state === 'hidden' && (entry || (visible && (window.scrollY <= 4 || root.scrollHeight-height-window.scrollY <= 4)))) el.dataset.revealState = 'revealed';
-    });
-    initialized = true;
+    const root = document.documentElement;
+    const max = root.scrollHeight - root.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.max(0,Math.min(1,scrollY/max)) : 0) + ')';
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule,{passive:true});
+  addEventListener('load',schedule);
   update();
-  window.addEventListener('scroll',schedule,{passive:true});
-  window.addEventListener('resize',schedule,{passive:true});
-  window.addEventListener('pageshow',schedule);
-  window.addEventListener('load',schedule);
-  document.addEventListener('focusin',schedule);
-  if (motion.addEventListener) motion.addEventListener('change',schedule);
-  if (document.fonts) document.fonts.ready.then(schedule);
 })();
