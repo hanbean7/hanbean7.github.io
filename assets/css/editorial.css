@@ -384,10 +384,6 @@ body.editorial-project {
 
 /* Match Safari's bottom overscroll canvas to the closing black footer.
    Keep the actual page white and retain native scrolling. */
-html:has(body.editorial-home),html:has(body.editorial-project) {
-  background-color:#111111;
-  overscroll-behavior-y:auto;
-}
 body.editorial-home,body.editorial-project {
   min-height:100vh;
   min-height:100dvh;
@@ -419,12 +415,7 @@ body.editorial-home > .editorial-footer,body.editorial-project > .editorial-foot
 /* Safari can sample the BODY background color for rubber-band scrolling.
    Give both canvas layers the footer color; paint the white page above it
    with a gradient, ending in black beneath the footer. Native bounce stays on. */
-html:has(body.editorial-home),html:has(body.editorial-project) {
-  background-color:#111111;
-  overscroll-behavior-y:auto;
-}
 body.editorial-home,body.editorial-project {
-  background-color:var(--text);
   background-image:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 2px),var(--text) calc(100% - 2px),var(--text) 100%);
   background-repeat:no-repeat;
   overscroll-behavior-y:auto;
@@ -515,3 +506,29 @@ html.editorial-restoring-scroll {
 .editorial-project .project-page {width:100%;box-sizing:border-box}
 .editorial-home > main {min-width:0}
 .editorial-home .editorial-index a:focus-visible,.editorial-home .editorial-notes a:focus-visible {outline-offset:2px}
+
+/* Shared navigation, accessible focus and image inspection. */
+.editorial-skip {position:fixed;top:8px;left:8px;z-index:200;background:var(--text);color:var(--bg);padding:12px 16px;transform:translateY(-150%)}
+.editorial-skip:focus {transform:none}
+.editorial-home .nav-links a[aria-current="location"] {color:var(--accent)}
+.editorial-home .nav-links a[aria-current="location"]::after {transform:scaleX(1)}
+.editorial-home .nav-links a,.editorial-project .nav-links a {min-height:44px;display:inline-flex;align-items:center}
+.editorial-view-image,.editorial-lightbox-close {font:600 12px/1.5 var(--editorial-mono);border:1px solid currentColor;background:transparent;color:inherit;padding:10px 14px;min-height:44px;cursor:pointer}
+.editorial-view-image {margin:12px 0 0;color:var(--text)}
+.editorial-view-image:hover {color:var(--accent)}
+.editorial-lightbox {box-sizing:border-box;width:min(94vw,1100px);max-width:94vw;max-height:90vh;max-height:90dvh;padding:20px;border:1px solid #555;background:#111;color:#fff;overflow:auto}
+.editorial-lightbox::backdrop {background:rgba(0,0,0,.85)}
+.editorial-lightbox img {display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;margin:16px auto}
+.editorial-lightbox p {font-size:13px;text-align:left;color:#ddd}
+.editorial-lightbox a {color:#fff;text-decoration:underline}
+.editorial-lightbox button:focus-visible,.editorial-lightbox a:focus-visible,.editorial-view-image:focus-visible {outline:2px solid #d01828;outline-offset:3px}
+html.editorial-modal-open {overflow:hidden}
+@media(max-width:768px){
+ .editorial-home .navbar,.editorial-project .navbar {flex-direction:column;align-items:stretch;gap:4px}
+ .editorial-home .nav-links,.editorial-project .nav-links {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%}
+ .editorial-home .nav-links a,.editorial-project .nav-links a {justify-content:center;font-size:clamp(10px,2.8vw,12px);white-space:nowrap}
+ .editorial-lightbox {padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .editorial-home .btn,.editorial-project .btn {transition:none;transform:none}
+}
