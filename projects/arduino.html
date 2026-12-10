@@ -18,8 +18,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css?v={{ site.time | date: '%s' }}">
   <script src="/assets/js/editorial-motion.js?v={{ site.time | date: '%s' }}" defer></script>
+  <link rel="icon" type="image/webp" href="/assets/images/korean-name.webp">
+  <meta property="og:title" content="Arduino Electronics Projects | Lukas Kim">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hanbean7.github.io/projects/arduino.html">
+  <meta property="og:image" content="https://hanbean7.github.io/assets/images/arduino-circuit.svg">
 </head>
 <body class="editorial-project">
+  <div class="editorial-reading-progress" aria-hidden="true"></div>
   <!-- Shared navigation -->
   <header>
     <nav class="navbar" aria-label="Main navigation">
@@ -44,13 +50,19 @@
       <div class="tags" aria-label="Technologies">
         <span>Elegoo UNO R3</span><span>Arduino C/C++</span><span>Breadboarding</span><span>Digital / Analog I/O</span>
       </div>
+    <dl class="editorial-data" aria-label="Project specifications">
+        <div><dt>Hardware</dt><dd>Elegoo UNO R3</dd></div>
+        <div><dt>Language</dt><dd>Arduino C/C++</dd></div>
+        <div><dt>Focus</dt><dd>Digital / analog I/O and PWM</dd></div>
+        <div><dt>Next step</dt><dd>Sensors and display modules</dd></div>
+      </dl>
     </section>
 
     <!-- 2. Summary and visual: illustration, not a photo -->
     <section class="arduino-overview" aria-label="Project snapshot">
       <div class="arduino-overview-graphic">
         <img src="/assets/images/arduino-circuit.svg" alt="Illustration of a microcontroller circuit board; not a photograph of a completed experiment" loading="eager">
-        <span class="arduino-art-caption">Illustration · Replace with a build photo later</span>
+        <span class="arduino-art-caption">FIG 01 / Microcontroller illustration</span>
       </div>
       <div class="arduino-overview-content">
         <p class="arduino-kicker">EXPERIMENT TRACKER</p>
@@ -105,6 +117,10 @@
       <p>Each experiment isolates one embedded-systems concept before combining components into more complex projects.</p>
     </section>
     <a href="/#projects" class="back-link">← Back to Projects</a>
+    <nav class="editorial-next" aria-label="Explore other projects">
+      <a href="/projects/roomba.html"><small>← PREVIOUS PROJECT</small><strong>C++ Robotic Vacuum Simulator</strong></a>
+      <a href="/projects/pedalboard.html"><small>NEXT PROJECT →</small><strong>DIY Modular Bass Pedalboard</strong></a>
+    </nav>
   </main>
   <footer class="editorial-footer">
     <div class="editorial-footer-inner">
