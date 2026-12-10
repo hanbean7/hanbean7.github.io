@@ -405,3 +405,6 @@ body.editorial-home > .editorial-footer,body.editorial-project > .editorial-foot
     padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* Preserve the curved glyph overshoot in the footer wordmark. */
+.editorial-footer .editorial-footer-name {overflow:visible}
