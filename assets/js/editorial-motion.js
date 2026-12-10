@@ -75,75 +75,69 @@
   }
 })();
 
-/* Repeatable editorial reveals with a central viewport trigger zone.
-   Content remains visible without JS or motion. */
+/* Persistent reveal state machine. Measure layout, not clipped pixels. */
 (() => {
-  if (!('IntersectionObserver' in window) ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!window.CSS || !CSS.supports('clip-path', 'inset(0)')) return;
   const groups = [
     ['.editorial-home .section > .editorial-label .editorial-rule', 'rule'],
     ['.editorial-home .section > h2, .editorial-project main h2', 'heading'],
     ['.editorial-home .project-thumbnail img, .editorial-home .current-build-image img', 'image'],
-    ['.editorial-home #skills .skills-grid > div', 'skill'],
-    ['.editorial-footer-motto', 'motto'],
     ['.editorial-footer-name', 'wordmark']
   ];
-
-  // IntersectionObserver percentage margins are relative to root width,
-  // so calculate pixel margins from viewport height for consistent timing.
   const targets = [];
-  let trigger;
-  let reset;
-  let resizeFrame = 0;
-  let lastWidth = document.documentElement.clientWidth;
-  function connect() {
-    if (trigger) trigger.disconnect();
-    if (reset) reset.disconnect();
-    const height = document.documentElement.clientHeight;
-    const top = Math.round(height * 0.18);
-    const bottom = Math.round(height * 0.24);
-
-    trigger = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        const el = entry.target;
-        if (!entry.isIntersecting || el.classList.contains('editorial-reveal-active') ||
-            el.contains(document.activeElement)) continue;
-        el.classList.add('editorial-reveal-active');
-      }
-    }, { threshold: 0, rootMargin: `-${top}px 0px -${bottom}px 0px` });
-
-    // Re-arm only after leaving the entire viewport, plus a small buffer.
-    // This prevents flicker when scrolling back and forth near the trigger.
-    reset = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) entry.target.classList.remove('editorial-reveal-active');
-      }
-    }, { threshold: 0, rootMargin: '32px 0px 32px 0px' });
-
-    targets.forEach(el => {
-      trigger.observe(el);
-      reset.observe(el);
-    });
-  }
+  let frame = 0;
+  let initialized = false;
+  const root = document.documentElement;
 
   for (const [selector, type] of groups) {
-    document.querySelectorAll(selector).forEach((el, index) => {
+    document.querySelectorAll(selector).forEach(el => {
       el.dataset.editorialReveal = type;
-      if (type === 'skill') el.style.setProperty('--reveal-delay', (index % 4) * 55 + 'ms');
       targets.push(el);
     });
   }
-  connect();
-  window.addEventListener('resize', () => {
-    // Mobile browser chrome changes height during scrolling. Keep the
-    // observer stable unless the actual layout width changes.
-    const width = document.documentElement.clientWidth;
-    if (width === lastWidth || resizeFrame) return;
-    lastWidth = width;
-    resizeFrame = requestAnimationFrame(() => {
-      resizeFrame = 0;
-      connect();
+
+  function update() {
+    frame = 0;
+    const height = root.clientHeight;
+    const top = height * .18;
+    const bottom = height * .76;
+    const atBottom = root.scrollHeight - height - window.scrollY <= 4;
+    const atTop = window.scrollY <= 4;
+    const restoring = root.classList.contains('editorial-restoring-scroll');
+    // Read all geometry before changing styles.
+    const rects = targets.map(el => el.getBoundingClientRect());
+    targets.forEach((el, index) => {
+      const rect = rects[index];
+      const visible = rect.bottom > 0 && rect.top < height;
+      const outside = rect.bottom < -32 || rect.top > height + 32;
+      const inZone = rect.bottom > top && rect.top < bottom;
+      const focused = el.contains(document.activeElement) ||
+        (el.closest('a') && el.closest('a') === document.activeElement);
+      const state = el.dataset.revealState;
+      if (motion.matches || focused) {
+        el.dataset.revealState = 'instant';
+      } else if (!initialized || restoring) {
+        // Never blank already-visible content on first paint or reload.
+        el.dataset.revealState = visible ? 'instant' : 'hidden';
+      } else if (outside) {
+        el.dataset.revealState = 'hidden';
+      } else if (state === 'hidden' &&
+          (inZone || (visible && (atBottom || atTop)))) {
+        el.dataset.revealState = 'revealed';
+      }
     });
-  }, { passive: true });
+    initialized = true;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  update();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('pageshow', schedule);
+  window.addEventListener('load', schedule);
+  document.addEventListener('focusin', schedule);
+  if (motion.addEventListener) motion.addEventListener('change', schedule);
+  if (document.fonts) document.fonts.ready.then(schedule);
 })();
