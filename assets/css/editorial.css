@@ -481,3 +481,23 @@ body.editorial-home,body.editorial-project {
   from {opacity:.6}
   to {opacity:1}
 }
+
+/* White top rubber-band canvas; switch to black when the footer is reached.
+   The page gradient remains unchanged, so only the exposed canvas changes. */
+html:has(body.editorial-home),html:has(body.editorial-project) {
+  background-color:#fff;
+}
+body.editorial-home,body.editorial-project {
+  background-color:var(--bg);
+}
+html.editorial-at-bottom:has(body.editorial-home),
+html.editorial-at-bottom:has(body.editorial-project) {
+  background-color:#111111;
+}
+html.editorial-at-bottom body.editorial-home,
+html.editorial-at-bottom body.editorial-project {
+  background-color:var(--text);
+}
+html.editorial-restoring-scroll {
+  scroll-behavior:auto !important;
+}
