@@ -268,11 +268,16 @@ body.editorial-project {
 /* Selected work: asymmetric editorial grid, with the active build as a closing spread. */
 .editorial-home #projects .project-grid {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
 .editorial-home #projects .project-card {height:auto;min-width:0;padding:16px 0 0}
-.editorial-home #projects .project-card .project-thumbnail {margin:0 0 18px;aspect-ratio:16/10}
+.editorial-home #projects .project-card .project-thumbnail {
+  margin:0 0 18px;
+  aspect-ratio:16/10;
+  padding:clamp(16px,2vw,28px);
+  border:1px solid var(--border);
+  background:var(--tag-bg);
+}
 .editorial-home #projects .project-card:nth-child(2) {margin-top:clamp(24px,5vw,72px)}
 .editorial-home #projects .project-card:nth-child(2) .project-thumbnail {aspect-ratio:4/3}
-.editorial-home #projects .project-card:nth-child(2) .project-thumbnail img {object-fit:contain}
-.editorial-home #projects .project-card:first-child .project-thumbnail img {object-fit:contain}
+.editorial-home #projects .project-card .project-thumbnail img {object-fit:contain}
 .editorial-home #projects .project-card .thumbnail-caption {display:none}
 .editorial-home #projects .project-type {display:flex;align-items:baseline;gap:10px;margin:0;color:var(--accent);font-size:12px}
 .editorial-project-number {color:var(--accent);font:600 12px/1.5 var(--editorial-mono)}
