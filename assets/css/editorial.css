@@ -506,3 +506,20 @@ html.editorial-restoring-scroll {
     transition:none;
   }
 }
+
+/* Reveal a complete project composition together, not its image separately.
+   A shorter mask travel in time keeps pace with normal touch scrolling. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-editorial-reveal="group"][data-reveal-state] {
+    --reveal-hidden:inset(0 -2% 100% -2%);
+    --reveal-shown:inset(-2% -2% -2% -2%);
+    --reveal-duration:520ms;
+  }
+  [data-editorial-reveal="heading"][data-reveal-state] {
+    --reveal-duration:480ms;
+  }
+  [data-editorial-reveal="group"][data-reveal-state="revealed"],
+  [data-editorial-reveal="heading"][data-reveal-state="revealed"] {
+    transition:clip-path var(--reveal-duration) var(--editorial-easing);
+  }
+}
