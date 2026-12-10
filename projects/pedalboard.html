@@ -57,6 +57,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hanbean7.github.io/projects/pedalboard.html">
   <meta property="og:image" content="https://hanbean7.github.io/assets/images/preamp-v1.jpg">
+  <link rel="canonical" href="https://hanbean7.github.io/projects/pedalboard.html">
+  <meta property="og:description" content="DIY modular bass pedalboard by Lukas Kim: a five-pedal engineering roadmap, custom PCB development, and a working TL072 preamp prototype.">
 </head>
 
 
@@ -67,29 +69,14 @@
        NAVIGATION BAR
        ========================================= -->
 
-  <header>
-    <nav class="navbar" aria-label="Main navigation">
-
-      <!-- Portfolio logo -->
-      <a href="/" class="logo"><span class="editorial-brand">Portfolio / 2026 <span class="editorial-spark" aria-hidden="true"></span></span></a>
-
-      <!-- Navigation links -->
-      <div class="nav-links">
-        <a href="/#about">About</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#skills">Skills</a>
-        <a href="/#contact">Contact</a>
-      </div>
-
-    </nav>
-  </header>
+  {% include portfolio-header.html %}
 
 
   <!-- =========================================
        MAIN PROJECT PAGE
        ========================================= -->
 
-  <main class="project-page pedal-metro-page">
+  <main id="main-content" tabindex="-1" class="project-page pedal-metro-page">
 
     <!-- Return to homepage projects -->
     <a href="/#projects" class="back-link">
@@ -498,24 +485,7 @@
        FOOTER
        ========================================= -->
 
-  <footer class="editorial-footer">
-    <div class="editorial-footer-inner">
-      <div class="editorial-footer-top"><span>PORTFOLIO / 2026</span><span class="editorial-ko" lang="ko">김한빈</span></div>
-      <div class="editorial-footer-motto">
-        <p>He who would climb the ladder <span>must begin from the bottom.</span></p>
-        <span class="editorial-spark" aria-hidden="true"></span>
-      </div>
-      <svg class="editorial-footer-name" viewBox="0 0 1200 280" role="img" aria-label="Lukas Kim"><text x="0" y="255" font-size="310" textLength="1200" lengthAdjust="spacingAndGlyphs">LUKAS KIM</text></svg>
-      <div class="editorial-footer-bottom">
-        <div class="editorial-footer-links">
-          <a href="https://www.linkedin.com/in/lukashkim/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-          <a href="https://github.com/hanbean7" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-          <a href="/#home">HOME ↗</a>
-        </div>
-        <p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p>
-      </div>
-    </div>
-  </footer>
+  {% include portfolio-footer.html %}
 
 </body>
 </html>
