@@ -70,7 +70,8 @@
   }
 })();
 
-/* One-time editorial reveals. Content is visible by default, even without JS. */
+/* Repeatable editorial reveals with a central viewport trigger zone.
+   Content remains visible without JS or motion. */
 (() => {
   if (!('IntersectionObserver' in window) ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -83,23 +84,56 @@
     ['.editorial-footer-motto', 'motto'],
     ['.editorial-footer-name', 'wordmark']
   ];
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const el = entry.target;
-      observer.unobserve(el);
-      if (el.contains(document.activeElement)) continue;
-      el.classList.add('editorial-reveal-active');
-    }
-  }, { threshold: 0, rootMargin: '0px 0px 24px 0px' });
+
+  // IntersectionObserver percentage margins are relative to root width,
+  // so calculate pixel margins from viewport height for consistent timing.
+  const targets = [];
+  let trigger;
+  let reset;
+  let resizeFrame = 0;
+  function connect() {
+    if (trigger) trigger.disconnect();
+    if (reset) reset.disconnect();
+    const height = document.documentElement.clientHeight;
+    const top = Math.round(height * 0.18);
+    const bottom = Math.round(height * 0.24);
+
+    trigger = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (!entry.isIntersecting || el.classList.contains('editorial-reveal-active') ||
+            el.contains(document.activeElement)) continue;
+        el.classList.add('editorial-reveal-active');
+      }
+    }, { threshold: 0, rootMargin: `-${top}px 0px -${bottom}px 0px` });
+
+    // Re-arm only after leaving the entire viewport, plus a small buffer.
+    // This prevents flicker when scrolling back and forth near the trigger.
+    reset = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) entry.target.classList.remove('editorial-reveal-active');
+      }
+    }, { threshold: 0, rootMargin: '32px 0px 32px 0px' });
+
+    targets.forEach(el => {
+      trigger.observe(el);
+      reset.observe(el);
+    });
+  }
 
   for (const [selector, type] of groups) {
     document.querySelectorAll(selector).forEach((el, index) => {
-      // Never hide or replay content already on screen when the page opens.
-      if (el.getBoundingClientRect().top < window.innerHeight) return;
       el.dataset.editorialReveal = type;
       if (type === 'skill') el.style.setProperty('--reveal-delay', (index % 4) * 55 + 'ms');
-      observer.observe(el);
+      targets.push(el);
     });
   }
+  connect();
+  window.addEventListener('resize', () => {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      connect();
+    });
+  }, { passive: true });
 })();
