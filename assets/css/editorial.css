@@ -1,0 +1,52 @@
+/* Homepage redesign. Project pages retain their existing theme.
+   Replace the two placeholder elements with SVG assets when ready. */
+body.editorial-home {
+  --bg:#fff; --surface:#fff; --text:#111111; --muted:#29394f;
+  --accent:#d01828; --accent-dark:#b51322; --highlight:#f5f5f5;
+  --border:#d4d4d4; --tag-bg:#f5f5f5; --button-hover:#a5101d;
+  --image-bg:#f5f5f5; --shadow:transparent;
+  --editorial-display:'Barlow Condensed',Impact,sans-serif;
+  --editorial-mono:'IBM Plex Mono',monospace;
+  background:var(--bg);
+}
+.editorial-home header {border:0}
+.editorial-home .navbar {max-width:1440px; padding:20px 0; margin:0 auto; width:calc(100% - 80px); border-bottom:1px solid var(--text)}
+.editorial-home .logo,.editorial-home .nav-links a {font-family:var(--editorial-mono); font-size:13px; font-weight:600; letter-spacing:0; text-transform:uppercase}
+.editorial-home .hero,.editorial-home .section {max-width:1440px; padding-left:40px; padding-right:40px}
+.editorial-home .hero {min-height:0; padding-top:24px; padding-bottom:64px; display:block}
+.editorial-masthead {position:relative; isolation:isolate}
+.editorial-home .hero h1 {margin:0; line-height:1; font-size:inherit}
+.editorial-masthead svg {display:block;width:100%;height:auto;overflow:visible}
+.editorial-masthead svg text {font-family:var(--editorial-display);font-weight:900;fill:var(--text)}
+.editorial-name-placeholder {position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-8deg);width:75%;text-align:center;color:var(--accent);font-family:var(--editorial-mono);font-size:clamp(12px,2vw,24px);font-weight:600;border:1px dashed var(--accent);padding:1em;background:rgba(255,255,255,.9)}
+.editorial-artwork {margin:0 auto; width:76%; aspect-ratio: 2.25; border:1px dashed var(--border); display:grid;place-items:center; color:var(--muted);font:12px var(--editorial-mono);text-align:center;padding:16px}
+.editorial-artwork img {display:block;width:100%;height:100%;object-fit:contain}
+.editorial-hero-info {display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;border-top:1px solid var(--text);padding-top:20px;margin-top:24px}
+.editorial-home .hero .eyebrow {font-family:var(--editorial-display);font-size:clamp(24px,4vw,48px);font-weight:800;letter-spacing:0;line-height:1;color:var(--text);margin:0}
+.editorial-hero-info p {margin:0;max-width:620px;color:var(--muted)}
+.editorial-home .hero-buttons {gap:12px}
+.editorial-home .btn {border-radius:0}
+.editorial-home .section {padding-top:64px;padding-bottom:64px;border-top:1px solid var(--border)}
+.editorial-home .section h2 {font-family:var(--editorial-display);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;font-size:clamp(44px,7vw,92px);line-height:.95;margin:0 0 32px}
+.editorial-home .section .eyebrow {font-family:var(--editorial-mono);letter-spacing:.06em}
+.editorial-home .project-grid {gap:24px}
+.editorial-home .project-card {border:0;border-top:1px solid var(--text);border-radius:0;padding:20px 0;box-shadow:none}
+.editorial-home .project-card:hover {transform:none;box-shadow:none}
+.editorial-home .project-card .project-thumbnail {margin:0 0 20px;border-radius:0;height:auto;aspect-ratio:4/3}
+.editorial-home .project-card .thumbnail-caption {border-radius:0}
+.editorial-home .tags span,.editorial-home .current-build-meta span,.editorial-home .current-build-status {border-radius:0}
+.editorial-home .current-build-card {border-radius:0;box-shadow:none;border:0;border-top:1px solid var(--text);border-bottom:1px solid var(--text)}
+.editorial-home .current-build-content {padding:24px}
+.editorial-home .contact {text-align:left}
+.editorial-home .contact>p {margin-left:0}
+.editorial-home .contact .hero-buttons {justify-content:flex-start}
+.editorial-home footer {font-family:var(--editorial-mono);text-align:left}
+@media(max-width:768px){
+ .editorial-home .navbar {width:calc(100% - 40px);gap:12px;padding:16px 0;align-items:flex-start}
+ .editorial-home .nav-links {justify-content:flex-start;gap:12px}
+ .editorial-home .hero,.editorial-home .section {padding-left:20px;padding-right:20px}
+ .editorial-home .hero {padding-top:24px;padding-bottom:40px}
+ .editorial-hero-info {grid-template-columns:1fr;gap:16px}
+ .editorial-artwork {width:100%;aspect-ratio:1.8}
+ .editorial-home .section {padding-top:40px;padding-bottom:40px}
+}
