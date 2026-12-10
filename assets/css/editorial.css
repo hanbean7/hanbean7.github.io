@@ -50,3 +50,38 @@ body.editorial-home {
  .editorial-artwork {width:100%;aspect-ratio:1.8}
  .editorial-home .section {padding-top:40px;padding-bottom:40px}
 }
+
+/* Rough ink star: original vector, replaceable with Lukas's own artwork. */
+.editorial-home {
+  --ink-star: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%20d%3D%22M59%203%2065%2011%2069%2042%2099%2019%20107%2017%20103%2027%2080%2049%20116%2056%20119%2062%20109%2066%2078%2065%2096%2098%2092%20108%2083%2099%2061%2078%2042%20116%2035%20113%2039%2099%2043%2073%209%2085%203%2081%2011%2074%2039%2057%204%2034%202%2027%2013%2029%2047%2043%2051%2013%2056%208Z%20M58%2018%2055%2048%2059%2054%2061%2034Z%20M15%2035%2047%2054%2052%2054%2035%2043Z%20M72%2058%20102%2061%2085%2056Z%20M61%2072%2086%2097%2073%2077Z%20M47%2077%2041%20101%2050%2084Z%20M20%2075%2043%2066%2037%2066Z%22%2F%3E%3Cpath%20d%3D%22M57%204%2052%2038M101%2020%2075%2045M6%2030%2037%2045M94%20105%2078%2083%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+.editorial-home #projects h2::after,
+.editorial-home #currently-building .current-build-image::after {
+  content:"";
+  background:var(--accent);
+  -webkit-mask:var(--ink-star) center / contain no-repeat;
+  mask:var(--ink-star) center / contain no-repeat;
+  pointer-events:none;
+}
+.editorial-home #projects h2::after {
+  display:inline-block;
+  width:.72em;
+  height:.72em;
+  margin-left:.18em;
+  vertical-align:-.03em;
+  transform:rotate(12deg);
+}
+.editorial-home #currently-building .current-build-image {position:relative}
+.editorial-home #currently-building .current-build-image::after {
+  position:absolute;
+  width:clamp(48px,7vw,100px);
+  aspect-ratio:1;
+  right:8px;
+  top:8px;
+  background:var(--surface);
+  transform:rotate(-18deg);
+  z-index:1;
+}
+@media(max-width:480px){
+  .editorial-home #projects h2::after {width:.52em;height:.52em;margin-left:.1em}
+}
