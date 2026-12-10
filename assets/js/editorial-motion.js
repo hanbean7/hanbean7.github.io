@@ -75,69 +75,43 @@
   }
 })();
 
-/* Persistent reveal state machine. Measure layout, not clipped pixels. */
+/* Coordinated reveals: prepare offscreen groups, then reveal on entry. */
 (() => {
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (!window.CSS || !CSS.supports('clip-path', 'inset(0)')) return;
-  const groups = [
-    ['.editorial-home .section > .editorial-label .editorial-rule', 'rule'],
-    ['.editorial-home .section > h2, .editorial-project main h2', 'heading'],
-    ['.editorial-home .project-thumbnail img, .editorial-home .current-build-image img', 'image'],
-    ['.editorial-footer-name', 'wordmark']
-  ];
-  const targets = [];
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!window.CSS || !CSS.supports('clip-path','inset(0)')) return;
+  const targets = Array.from(document.querySelectorAll(
+    '.editorial-home .current-build-card, .editorial-home #projects .project-card, .editorial-home .section > .editorial-label, .editorial-home .section > h2, .editorial-project main h2, .editorial-footer-name'
+  ));
   let frame = 0;
   let initialized = false;
   const root = document.documentElement;
-
-  for (const [selector, type] of groups) {
-    document.querySelectorAll(selector).forEach(el => {
-      el.dataset.editorialReveal = type;
-      targets.push(el);
-    });
-  }
-
   function update() {
     frame = 0;
     const height = root.clientHeight;
-    const top = height * .18;
-    const bottom = height * .76;
-    const atBottom = root.scrollHeight - height - window.scrollY <= 4;
-    const atTop = window.scrollY <= 4;
     const restoring = root.classList.contains('editorial-restoring-scroll');
-    // Read all geometry before changing styles.
     const rects = targets.map(el => el.getBoundingClientRect());
-    targets.forEach((el, index) => {
-      const rect = rects[index];
+    targets.forEach((el,i) => {
+      const rect = rects[i];
       const visible = rect.bottom > 0 && rect.top < height;
-      const outside = rect.bottom < -32 || rect.top > height + 32;
-      const inZone = rect.bottom > top && rect.top < bottom;
-      const focused = el.contains(document.activeElement) ||
-        (el.closest('a') && el.closest('a') === document.activeElement);
+      const outside = rect.bottom < -24 || rect.top > height + 24;
+      const entry = rect.bottom > height * .06 && rect.top < height * .92;
       const state = el.dataset.revealState;
-      if (motion.matches || focused) {
-        el.dataset.revealState = 'instant';
-      } else if (!initialized || restoring) {
-        // Never blank already-visible content on first paint or reload.
-        el.dataset.revealState = visible ? 'instant' : 'hidden';
-      } else if (outside) {
-        el.dataset.revealState = 'hidden';
-      } else if (state === 'hidden' &&
-          (inZone || (visible && (atBottom || atTop)))) {
-        el.dataset.revealState = 'revealed';
-      }
+      const focused = el.contains(document.activeElement);
+      el.dataset.editorialReveal = el.matches('.project-card,.current-build-card') ? 'group' : 'heading';
+      if (motion.matches || focused) el.dataset.revealState = 'instant';
+      else if (!initialized || restoring) el.dataset.revealState = visible ? 'instant' : 'hidden';
+      else if (outside) el.dataset.revealState = 'hidden';
+      else if (state === 'hidden' && (entry || (visible && (window.scrollY <= 4 || root.scrollHeight-height-window.scrollY <= 4)))) el.dataset.revealState = 'revealed';
     });
     initialized = true;
   }
-  function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(update); }
   update();
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  window.addEventListener('pageshow', schedule);
-  window.addEventListener('load', schedule);
-  document.addEventListener('focusin', schedule);
-  if (motion.addEventListener) motion.addEventListener('change', schedule);
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('pageshow',schedule);
+  window.addEventListener('load',schedule);
+  document.addEventListener('focusin',schedule);
+  if (motion.addEventListener) motion.addEventListener('change',schedule);
   if (document.fonts) document.fonts.ready.then(schedule);
 })();
