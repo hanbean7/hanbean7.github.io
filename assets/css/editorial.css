@@ -1,5 +1,4 @@
-/* Homepage redesign. Project pages retain their existing theme.
-   Replace the two placeholder elements with SVG assets when ready. */
+/* Shared editorial theme for the homepage and project pages. */
 body.editorial-home,
 body.editorial-project {
   --bg:#fff; --surface:#fff; --text:#111111; --muted:#29394f;
@@ -11,7 +10,7 @@ body.editorial-project {
   background:var(--bg);
 }
 .editorial-home header {border:0}
-.editorial-home .navbar {max-width:1440px; padding:20px 0; margin:0 auto; width:calc(100% - 80px); border-bottom:1px solid var(--text)}
+.editorial-home .navbar {max-width:1360px; padding:20px 0; margin:0 auto; width:calc(100% - 80px); border-bottom:1px solid var(--text)}
 .editorial-home .logo,.editorial-home .nav-links a {font-family:var(--editorial-mono); font-size:13px; font-weight:600; letter-spacing:0; text-transform:uppercase}
 .editorial-home .hero,.editorial-home .section {max-width:1440px; padding-left:40px; padding-right:40px}
 .editorial-home .hero {min-height:0; padding-top:24px; padding-bottom:64px; display:block}
@@ -19,9 +18,6 @@ body.editorial-project {
 .editorial-home .hero h1 {margin:0; line-height:1; font-size:inherit}
 .editorial-masthead svg {display:block;width:100%;height:auto;overflow:visible}
 .editorial-masthead svg text {font-family:'Anton',Impact,sans-serif;font-weight:400;fill:var(--text)}
-.editorial-name-placeholder {position:absolute;left:50%;top:55%;transform:translate(-50%,-50%) rotate(-8deg);width:75%;text-align:center;color:var(--accent);font-family:var(--editorial-mono);font-size:clamp(12px,2vw,24px);font-weight:600;border:1px dashed var(--accent);padding:1em;background:rgba(255,255,255,.9)}
-.editorial-artwork {margin:0 auto; width:76%; aspect-ratio: 2.25; border:1px dashed var(--border); display:grid;place-items:center; color:var(--muted);font:12px var(--editorial-mono);text-align:center;padding:16px}
-.editorial-artwork img {display:block;width:100%;height:100%;object-fit:contain}
 .editorial-hero-info {display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;border-top:1px solid var(--text);padding-top:20px;margin-top:24px}
 .editorial-home .hero .eyebrow {font-family:var(--editorial-display);font-size:clamp(24px,4vw,48px);font-weight:800;letter-spacing:0;line-height:1;color:var(--text);margin:0}
 .editorial-hero-info p {margin:0;max-width:620px;color:var(--muted)}
@@ -48,7 +44,6 @@ body.editorial-project {
  .editorial-home .hero,.editorial-home .section {padding-left:20px;padding-right:20px}
  .editorial-home .hero {padding-top:24px;padding-bottom:40px}
  .editorial-hero-info {grid-template-columns:1fr;gap:16px}
- .editorial-artwork {width:100%;aspect-ratio:1.8}
  .editorial-home .section {padding-top:40px;padding-bottom:40px}
 }
 
@@ -56,21 +51,12 @@ body.editorial-project {
 .editorial-home {
   --ink-star: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20fill%3D%22black%22%20fill-rule%3D%22evenodd%22%20d%3D%22M59%203%2065%2011%2069%2042%2099%2019%20107%2017%20103%2027%2080%2049%20116%2056%20119%2062%20109%2066%2078%2065%2096%2098%2092%20108%2083%2099%2061%2078%2042%20116%2035%20113%2039%2099%2043%2073%209%2085%203%2081%2011%2074%2039%2057%204%2034%202%2027%2013%2029%2047%2043%2051%2013%2056%208Z%20M58%2018%2055%2048%2059%2054%2061%2034Z%20M15%2035%2047%2054%2052%2054%2035%2043Z%20M72%2058%20102%2061%2085%2056Z%20M61%2072%2086%2097%2073%2077Z%20M47%2077%2041%20101%2050%2084Z%20M20%2075%2043%2066%2037%2066Z%22%2F%3E%3Cpath%20d%3D%22M57%204%2052%2038M101%2020%2075%2045M6%2030%2037%2045M94%20105%2078%2083%22%20stroke%3D%22black%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
 }
-.editorial-home #projects h2::after,
 .editorial-home #currently-building .current-build-image::after {
   content:"";
   background:var(--accent);
   -webkit-mask:var(--ink-star) center / contain no-repeat;
   mask:var(--ink-star) center / contain no-repeat;
   pointer-events:none;
-}
-.editorial-home #projects h2::after {
-  display:inline-block;
-  width:.72em;
-  height:.72em;
-  margin-left:.18em;
-  vertical-align:-.03em;
-  transform:rotate(12deg);
 }
 .editorial-home #currently-building .current-build-image {position:relative}
 .editorial-home #currently-building .current-build-image::after {
@@ -83,21 +69,15 @@ body.editorial-project {
   transform:rotate(-18deg);
   z-index:1;
 }
-@media(max-width:480px){
-  .editorial-home #projects h2::after {width:.52em;height:.52em;margin-left:.1em}
-}
 
-/* Poster typography: common horizontal grid, fitted headings and distributed labels. */
-.editorial-home .navbar {max-width:1360px}
+/* Editorial typography and distributed labels. */
 .editorial-home .nav-links {width:min(58%,640px);justify-content:space-between;gap:12px}
 .editorial-home .editorial-hero-info {display:block;border-top:0;padding-top:0;margin-top:12px}
 .editorial-home .hero .editorial-role {background:var(--accent);color:var(--on-accent);padding:4px 12px;margin:0 0 18px;max-width:none}
-.editorial-role svg,.editorial-heading svg {display:block;width:100%;height:auto;overflow:visible}
-.editorial-role svg text,.editorial-heading svg text {font-family:var(--editorial-display);font-weight:800;fill:currentColor;letter-spacing:0}
+.editorial-role svg {display:block;width:100%;height:auto;overflow:visible}
+.editorial-role svg text {font-family:var(--editorial-display);font-weight:800;fill:currentColor;letter-spacing:0}
 .editorial-home .editorial-hero-info>p:not(.eyebrow) {max-width:750px}
 .editorial-home .section h2.editorial-heading {display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);margin:0 0 24px;line-height:1}
-.editorial-heading svg {flex:1;min-width:0}
-.editorial-home #projects h2.editorial-heading::after {flex:none;width:clamp(32px,7vw,90px);height:clamp(32px,7vw,90px);margin:0}
 .editorial-home .section>.eyebrow {border-bottom:1px solid var(--border);padding-bottom:8px;margin:0 0 12px}
 .editorial-home .project-card h3 {font-family:var(--editorial-display);font-weight:800;text-transform:uppercase;letter-spacing:.025em;font-size:clamp(24px,2.6vw,38px);line-height:1.05;margin:12px 0}
 .editorial-home .project-card .project-type {font-family:var(--editorial-mono);letter-spacing:.045em}
@@ -111,10 +91,10 @@ body.editorial-project {
 /* Masthead spacing. */
 .editorial-home .editorial-masthead {margin-bottom:3.5%}
 @media(max-width:768px){
-    .editorial-home .editorial-masthead {margin-bottom:5%}
+  .editorial-home .editorial-masthead {margin-bottom:5%}
 }
 
-/* Keep navigation above oversized artwork and reserve clearance for ink overflow. */
+/* Keep navigation above the masthead and retain its spacing. */
 .editorial-home header {
   position:relative;
   z-index:10;
@@ -147,13 +127,6 @@ body.editorial-project {
   line-height:1.12;
   text-align:left;
   overflow-wrap:normal;
-}
-.editorial-home #projects h2.editorial-heading::after {
-  display:inline-block;
-  width:.72em;
-  height:.72em;
-  margin-left:.18em;
-  vertical-align:-.03em;
 }
 .editorial-home .project-card h3,
 .editorial-home .current-build-content h3,
@@ -257,7 +230,6 @@ body.editorial-project {
 }
 
 /* Art direction: hero is expressive, work is the focus, metadata stays quiet. */
-.editorial-home .navbar {max-width:1360px}
 .editorial-home .editorial-hero-caption {gap:16px;margin:0 0 10px}
 .editorial-home .editorial-hero-caption .editorial-ko {font-size:clamp(11px,1.15vw,15px)}
 .editorial-home .editorial-hero-caption .editorial-rule {background:var(--text);opacity:1}
