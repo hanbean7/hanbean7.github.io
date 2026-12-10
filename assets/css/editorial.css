@@ -127,3 +127,26 @@ body.editorial-home {
   .editorial-home .editorial-korean-name {width:62%;top:48%}
   .editorial-home .editorial-masthead {margin-bottom:5%}
 }
+
+/* Keep navigation above oversized artwork and reserve clearance for ink overflow. */
+.editorial-home header {
+  position:relative;
+  z-index:10;
+  background:var(--bg);
+}
+.editorial-home .navbar a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
+.editorial-home .navbar a:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.editorial-home .hero {padding-top:clamp(44px,5vw,80px)}
+.editorial-home .editorial-masthead {z-index:0}
+.editorial-home .editorial-masthead svg {pointer-events:none}
+@media(max-width:768px){
+  .editorial-home .hero {padding-top:36px}
+  .editorial-home .navbar {padding-top:8px;padding-bottom:8px;gap:4px}
+}
