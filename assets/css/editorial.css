@@ -150,3 +150,49 @@ body.editorial-home {
   .editorial-home .hero {padding-top:36px}
   .editorial-home .navbar {padding-top:8px;padding-bottom:8px;gap:4px}
 }
+
+/* Natural-width headings; editorial justification belongs to prose, not titles. */
+.editorial-home .section h2.editorial-heading {
+  display:block;
+  font-family:'Anton',Impact,sans-serif;
+  font-weight:400;
+  font-size:clamp(36px,5.5vw,76px);
+  letter-spacing:0;
+  line-height:1.12;
+  text-align:left;
+  overflow-wrap:normal;
+}
+.editorial-home #projects h2.editorial-heading::after {
+  display:inline-block;
+  width:.72em;
+  height:.72em;
+  margin-left:.18em;
+  vertical-align:-.03em;
+}
+.editorial-home .project-card h3,
+.editorial-home .current-build-content h3,
+.editorial-home .skills-grid h3 {
+  font-family:'Anton',Impact,sans-serif;
+  font-weight:400;
+  text-align:left;
+  letter-spacing:0;
+}
+.editorial-home .section > p:not(.eyebrow),
+.editorial-home .editorial-hero-info > p:not(.eyebrow),
+.editorial-home .project-card > p:not(.project-type),
+.editorial-home .current-build-content > p:not(.current-build-category) {
+  text-align:justify;
+  text-align-last:left;
+}
+.editorial-home .section > p:not(.eyebrow),
+.editorial-home .editorial-hero-info > p:not(.eyebrow) {
+  max-width:none;
+}
+@media(max-width:768px){
+  .editorial-home .section > p:not(.eyebrow),
+  .editorial-home .editorial-hero-info > p:not(.eyebrow),
+  .editorial-home .project-card > p:not(.project-type),
+  .editorial-home .current-build-content > p:not(.current-build-category) {
+    text-align:left;
+  }
+}
