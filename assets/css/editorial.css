@@ -429,3 +429,55 @@ body.editorial-home,body.editorial-project {
   background-repeat:no-repeat;
   overscroll-behavior-y:auto;
 }
+
+/* Scroll motion: restrained, unhurried, and never required to see content. */
+@media (prefers-reduced-motion:no-preference) {
+  .editorial-reveal-active {
+    animation-timing-function:cubic-bezier(.22,.61,.36,1);
+    animation-duration:720ms;
+    animation-iteration-count:1;
+  }
+  .editorial-reveal-active[data-editorial-reveal="rule"] {
+    transform-origin:left center;
+    animation-name:editorial-rule-reveal;
+    animation-duration:800ms;
+  }
+  .editorial-reveal-active[data-editorial-reveal="heading"] {
+    animation-name:editorial-type-reveal;
+  }
+  .editorial-reveal-active[data-editorial-reveal="image"] {
+    animation-name:editorial-soft-reveal;
+    animation-duration:800ms;
+  }
+  .editorial-reveal-active[data-editorial-reveal="skill"] {
+    animation-name:editorial-soft-reveal;
+    animation-duration:620ms;
+    animation-delay:var(--reveal-delay,0ms);
+    animation-fill-mode:backwards;
+  }
+  .editorial-reveal-active[data-editorial-reveal="motto"] {
+    animation-name:editorial-fade-reveal;
+    animation-duration:760ms;
+  }
+  .editorial-reveal-active[data-editorial-reveal="wordmark"] {
+    animation-name:editorial-type-reveal;
+    animation-duration:850ms;
+  }
+  .editorial-reveal-active:focus-within {animation:none}
+}
+@keyframes editorial-rule-reveal {
+  from {transform:scaleX(.12);opacity:.55}
+  to {transform:scaleX(1);opacity:1}
+}
+@keyframes editorial-type-reveal {
+  from {opacity:.65;transform:translateY(8px);clip-path:inset(-20% -5% 18% -5%)}
+  to {opacity:1;transform:translateY(0);clip-path:inset(-20% -5% -20% -5%)}
+}
+@keyframes editorial-soft-reveal {
+  from {opacity:.72;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes editorial-fade-reveal {
+  from {opacity:.6}
+  to {opacity:1}
+}
