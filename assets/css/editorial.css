@@ -381,3 +381,27 @@ body.editorial-project {
 }
 .editorial-footer-motto p span {display:block;color:#ff5964}
 .editorial-footer-motto .editorial-spark {color:#ff5964;width:clamp(16px,2.5vw,32px);height:clamp(16px,2.5vw,32px);margin-bottom:5px}
+
+/* Match Safari's bottom overscroll canvas to the closing black footer.
+   Keep the actual page white and retain native scrolling. */
+html:has(body.editorial-home),html:has(body.editorial-project) {
+  background-color:#111111;
+  overscroll-behavior-y:none;
+}
+body.editorial-home,body.editorial-project {
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+}
+body.editorial-home > main,body.editorial-project > main {flex:1 0 auto}
+body.editorial-home > .editorial-footer,body.editorial-project > .editorial-footer {
+  margin-top:auto;
+  flex-shrink:0;
+  padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px));
+}
+@media(max-width:768px){
+  body.editorial-home > .editorial-footer,body.editorial-project > .editorial-footer {
+    padding-bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+}
