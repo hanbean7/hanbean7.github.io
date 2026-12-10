@@ -28,6 +28,8 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hanbean7.github.io/">
   <meta property="og:image" content="https://hanbean7.github.io/assets/images/korean-name.webp">
+  <link rel="canonical" href="https://hanbean7.github.io/">
+  <meta property="og:description" content="Lukas Kim's Mechatronics Engineering portfolio featuring robotics, embedded systems, and electronics projects.">
 </head>
 
 <body class="editorial-home">
@@ -35,19 +37,9 @@
   <!-- =========================================
        NAVIGATION
        ========================================= -->
-  <header>
-    <nav class="navbar" aria-label="Main navigation">
-      <a href="#home" class="logo"><span class="editorial-brand">Portfolio / 2026 <span class="editorial-spark" aria-hidden="true"></span></span></a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </nav>
-  </header>
+  {% include portfolio-header.html home=true %}
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- =========================================
          HERO
          ========================================= -->
@@ -180,10 +172,10 @@
 
         <!-- Project 2: Arduino -->
         <article class="project-card">
-          <div class="project-thumbnail project-thumbnail-illustration" role="img" aria-label="Stylized Arduino microcontroller circuit illustration">
+          <a class="project-thumbnail project-thumbnail-illustration" href="/projects/arduino.html" aria-label="View Arduino electronics projects">
             <img src="/assets/images/arduino-circuit.svg" alt="" loading="lazy">
             <span class="thumbnail-caption">EMBEDDED SYSTEMS</span>
-          </div>
+          </a>
           <p class="project-type"><span class="editorial-project-number" aria-hidden="true">02 /</span>EMBEDDED SYSTEMS</p>
           <h3>Arduino Electronics Projects</h3>
           <p>
@@ -260,23 +252,6 @@
   <!-- =========================================
        FOOTER
        ========================================= -->
-  <footer class="editorial-footer">
-    <div class="editorial-footer-inner">
-      <div class="editorial-footer-top"><span>PORTFOLIO / 2026</span><span class="editorial-ko" lang="ko">김한빈</span></div>
-      <div class="editorial-footer-motto">
-        <p>He who would climb the ladder <span>must begin from the bottom.</span></p>
-        <span class="editorial-spark" aria-hidden="true"></span>
-      </div>
-      <svg class="editorial-footer-name" viewBox="0 0 1200 280" role="img" aria-label="Lukas Kim"><text x="0" y="255" font-size="310" textLength="1200" lengthAdjust="spacingAndGlyphs">LUKAS KIM</text></svg>
-      <div class="editorial-footer-bottom">
-        <div class="editorial-footer-links">
-          <a href="https://www.linkedin.com/in/lukashkim/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
-          <a href="https://github.com/hanbean7" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-          <a href="/#home">BACK TO TOP ↑</a>
-        </div>
-        <p>&copy; 2026 Lukas Kim. Built with GitHub Pages.</p>
-      </div>
-    </div>
-  </footer>
+  {% include portfolio-footer.html home=true %}
 </body>
 </html>
