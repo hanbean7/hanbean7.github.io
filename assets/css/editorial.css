@@ -524,3 +524,43 @@ html.editorial-restoring-scroll {
 .editorial-home .btn,.editorial-project .btn {
   transition-timing-function:var(--editorial-easing);
 }
+
+/* Editorial motion without luminance flashes or pressed-state movement.
+   Reveal a small edge of the artwork; never fade or shift readable text. */
+@media (prefers-reduced-motion:no-preference) {
+  .editorial-reveal-active[data-editorial-reveal="heading"] {
+    animation-name:editorial-heading-mask;
+  }
+  .editorial-reveal-active[data-editorial-reveal="image"] {
+    animation-name:editorial-image-mask;
+  }
+  .editorial-reveal-active[data-editorial-reveal="rule"] {
+    animation-name:editorial-line-mask;
+  }
+  .editorial-reveal-active[data-editorial-reveal="skill"],
+  .editorial-reveal-active[data-editorial-reveal="motto"] {
+    animation:none;
+  }
+  .editorial-reveal-active[data-editorial-reveal="wordmark"] {
+    animation-name:editorial-heading-mask;
+  }
+}
+@keyframes editorial-heading-mask {
+  from {clip-path:inset(-20% -5% 10% -5%)}
+  to {clip-path:inset(-20% -5% -20% -5%)}
+}
+@keyframes editorial-image-mask {
+  from {clip-path:inset(0 0 5% 0)}
+  to {clip-path:inset(0)}
+}
+@keyframes editorial-line-mask {
+  from {transform:scaleX(.65)}
+  to {transform:scaleX(1)}
+}
+/* Touchscreens should not retain desktop hover zoom after a tap. */
+@media (hover:none), (pointer:coarse) {
+  .editorial-home .project-thumbnail:hover img,
+  .editorial-home .current-build-image:hover img {
+    transform:none;
+  }
+}
