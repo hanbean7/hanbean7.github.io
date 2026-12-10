@@ -334,10 +334,10 @@ body.editorial-project {
 .editorial-home #skills .skills-grid p {margin:0;line-height:1.65}
 /* Quiet motion and visible keyboard focus. */
 .editorial-home .nav-links a,.editorial-project .nav-links a {position:relative}
-.editorial-home .nav-links a::after,.editorial-project .nav-links a::after {content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.editorial-home .nav-links a::after,.editorial-project .nav-links a::after {content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--editorial-easing)}
 .editorial-home .nav-links a:hover::after,.editorial-home .nav-links a:focus-visible::after,.editorial-project .nav-links a:hover::after,.editorial-project .nav-links a:focus-visible::after {transform:scaleX(1)}
 .editorial-home a:focus-visible,.editorial-project a:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
-.editorial-home .project-thumbnail img,.editorial-home .current-build-image img {transition:transform .35s ease}
+.editorial-home .project-thumbnail img,.editorial-home .current-build-image img {transition:transform .35s var(--editorial-easing)}
 .editorial-home .project-thumbnail:focus-visible img,.editorial-home .current-build-image:focus-visible img {transform:scale(1.035)}
 /* Shared closing masthead. */
 .editorial-home .editorial-footer,.editorial-project .editorial-footer {background:var(--text);color:var(--bg);padding:clamp(32px,5vw,64px) 40px 24px;text-align:left;border:0}
@@ -433,7 +433,7 @@ body.editorial-home,body.editorial-project {
 /* Scroll motion: restrained, unhurried, and never required to see content. */
 @media (prefers-reduced-motion:no-preference) {
   .editorial-reveal-active {
-    animation-timing-function:cubic-bezier(.22,.61,.36,1);
+    animation-timing-function:var(--editorial-easing);
     animation-duration:720ms;
     animation-iteration-count:1;
   }
@@ -515,4 +515,12 @@ html.editorial-restoring-scroll {
 @keyframes editorial-wordmark-reveal {
   from {clip-path:inset(-20% -5% 12% -5%);transform:translateY(4px)}
   to {clip-path:inset(-20% -5% -20% -5%);transform:translateY(0)}
+}
+
+/* Symmetric ease-in-out, matched to the supplied motion curve. */
+.editorial-home,.editorial-project {
+  --editorial-easing:cubic-bezier(.333333,0,.666667,1);
+}
+.editorial-home .btn,.editorial-project .btn {
+  transition-timing-function:var(--editorial-easing);
 }
