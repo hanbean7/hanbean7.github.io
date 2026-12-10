@@ -4,7 +4,7 @@
 
 /* ---------- COLOR PALETTE ---------- */
 
-/* EDIT COLORS HERE ONLY. All site pages inherit these tokens. */
+/* Base tokens; the active editorial palette is defined in editorial.css. */
 :root {
   --bg: #F7F4EF;
   --surface: #FFFDF9;
@@ -156,27 +156,6 @@ header {
   font-size: clamp(48px, 7vw, 82px);
   line-height: 1.08;
   margin: 18px 0 24px;
-}
-
-.hero h1 span {
-  color: var(--accent);
-}
-
-.hero h2 {
-  max-width: 780px;
-  color: var(--muted);
-  font-size: clamp(23px, 3vw, 36px);
-  line-height: 1.35;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-  margin: 0;
-}
-
-.hero > p:not(.eyebrow) {
-  max-width: 620px;
-  font-size: 17px;
-  line-height: 1.85;
-  margin-top: 26px;
 }
 
 /* ---------- BUTTONS ---------- */
@@ -403,14 +382,6 @@ button:focus-visible,
     font-size: clamp(40px, 10vw, 56px);
   }
 
-  .hero h2 {
-    font-size: 23px;
-  }
-
-  .hero > p:not(.eyebrow) {
-    font-size: 15px;
-  }
-
   .section h2 {
     font-size: 32px;
   }
@@ -433,10 +404,6 @@ button:focus-visible,
 @media (max-width: 420px) {
   .hero h1 {
     font-size: 40px;
-  }
-
-  .hero h2 {
-    font-size: 21px;
   }
 
   .btn {
