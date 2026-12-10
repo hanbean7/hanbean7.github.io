@@ -307,3 +307,65 @@ body.editorial-project {
  .editorial-home #currently-building .current-build-image::after {width:36px;top:10px;right:10px}
  .editorial-project .project-intro > .editorial-label .editorial-ko {white-space:normal}
 }
+
+/* Selected work: asymmetric editorial grid, with the active build as a closing spread. */
+.editorial-home #projects .project-grid {display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.editorial-home #projects .project-card {height:auto;min-width:0;padding:16px 0 0}
+.editorial-home #projects .project-card .project-thumbnail {margin:0 0 18px;aspect-ratio:16/10}
+.editorial-home #projects .project-card:nth-child(2) {margin-top:clamp(24px,5vw,72px)}
+.editorial-home #projects .project-card:nth-child(2) .project-thumbnail {aspect-ratio:4/3}
+.editorial-home #projects .project-card:nth-child(2) .project-thumbnail img {object-fit:contain}
+.editorial-home #projects .project-card:first-child .project-thumbnail img {object-fit:contain}
+.editorial-home #projects .project-card .thumbnail-caption {display:none}
+.editorial-home #projects .project-type {display:flex;align-items:baseline;gap:10px;margin:0;color:var(--accent);font-size:12px}
+.editorial-project-number {color:var(--accent);font:600 12px/1.5 var(--editorial-mono)}
+.editorial-home #projects .project-card h3 {margin:10px 0 12px}
+.editorial-home #projects .project-card .tags {margin-top:12px}
+.editorial-home #projects .project-card .project-link {align-self:flex-start;margin-top:16px}
+.editorial-home #projects .project-card:nth-child(3) {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,4vw,56px);align-items:center;padding-top:24px}
+.editorial-home #projects .project-card:nth-child(3) .project-thumbnail {grid-column:2;grid-row:1;aspect-ratio:16/10;margin:0}
+.editorial-home #projects .project-card:nth-child(3) .editorial-project-copy {grid-column:1;grid-row:1;min-width:0}
+.editorial-home .editorial-project-copy > p:not(.project-type) {color:var(--muted);font-size:14px;line-height:1.8;text-align:justify;text-align-last:left}
+/* Skills are an index, not clickable cards. */
+.editorial-home #skills .skills-grid {display:block;border-top:1px solid var(--text);counter-reset:skill}
+.editorial-home #skills .skills-grid > div {counter-increment:skill;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--border)}
+.editorial-home #skills .skills-grid > div::before {content:counter(skill,decimal-leading-zero);font:600 12px/1.5 var(--editorial-mono);color:var(--accent)}
+.editorial-home #skills .skills-grid h3 {font-size:clamp(21px,2.6vw,34px);line-height:1.2;text-transform:uppercase;margin:0}
+.editorial-home #skills .skills-grid p {margin:0;line-height:1.65}
+/* Quiet motion and visible keyboard focus. */
+.editorial-home .nav-links a,.editorial-project .nav-links a {position:relative}
+.editorial-home .nav-links a::after,.editorial-project .nav-links a::after {content:"";position:absolute;bottom:5px;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.editorial-home .nav-links a:hover::after,.editorial-home .nav-links a:focus-visible::after,.editorial-project .nav-links a:hover::after,.editorial-project .nav-links a:focus-visible::after {transform:scaleX(1)}
+.editorial-home a:focus-visible,.editorial-project a:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.editorial-home .project-thumbnail img,.editorial-home .current-build-image img {transition:transform .35s ease}
+.editorial-home .project-thumbnail:focus-visible img,.editorial-home .current-build-image:focus-visible img {transform:scale(1.035)}
+/* Shared closing masthead. */
+.editorial-home .editorial-footer,.editorial-project .editorial-footer {background:var(--text);color:var(--bg);padding:clamp(32px,5vw,64px) 40px 24px;text-align:left;border:0}
+.editorial-footer-inner {max-width:1360px;margin:auto}
+.editorial-footer-top,.editorial-footer-bottom {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font:400 12px/1.5 var(--editorial-mono)}
+.editorial-footer-top {border-bottom:1px solid #777;padding-bottom:12px}
+.editorial-footer .editorial-ko {color:var(--bg)}
+.editorial-footer-name {display:block;width:100%;height:auto;margin:20px 0}
+.editorial-footer-name text {font-family:'Anton',Impact,sans-serif;font-weight:400;fill:var(--bg)}
+.editorial-footer-links {display:flex;gap:24px;flex-wrap:wrap}
+.editorial-footer-links a {color:var(--bg);text-decoration:underline;text-underline-offset:5px}
+.editorial-footer-links a:hover {color:#ff8089}
+.editorial-footer-links a:focus-visible {outline-color:var(--bg)}
+.editorial-footer-bottom {border-top:1px solid #777;padding-top:16px}
+.editorial-footer-bottom p {margin:0;color:#ccc;font-size:11px}
+@media(max-width:768px){
+ .editorial-home #projects .project-grid {grid-template-columns:minmax(0,1fr);gap:32px}
+ .editorial-home #projects .project-card:nth-child(2) {margin-top:0}
+ .editorial-home #projects .project-card:nth-child(3) {display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .editorial-home #projects .project-card:nth-child(3) .project-thumbnail {margin:0 0 18px}
+ .editorial-home .editorial-project-copy > p:not(.project-type) {text-align:left}
+ .editorial-home #skills .skills-grid > div {grid-template-columns:30px minmax(0,1fr);gap:6px 12px;padding:18px 0}
+ .editorial-home #skills .skills-grid p {grid-column:2}
+ .editorial-home .editorial-footer,.editorial-project .editorial-footer {padding:32px 20px 20px}
+ .editorial-footer-links {gap:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(body.editorial-home),html:has(body.editorial-project) {scroll-behavior:auto}
+ .editorial-home .nav-links a::after,.editorial-project .nav-links a::after,.editorial-home .project-thumbnail img,.editorial-home .current-build-image img {transition:none}
+ .editorial-home .project-thumbnail:hover img,.editorial-home .project-thumbnail:focus-visible img,.editorial-home .current-build-image:hover img,.editorial-home .current-build-image:focus-visible img {transform:none}
+}
