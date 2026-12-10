@@ -386,7 +386,7 @@ body.editorial-project {
    Keep the actual page white and retain native scrolling. */
 html:has(body.editorial-home),html:has(body.editorial-project) {
   background-color:#111111;
-  overscroll-behavior-y:none;
+  overscroll-behavior-y:auto;
 }
 body.editorial-home,body.editorial-project {
   min-height:100vh;
@@ -408,3 +408,24 @@ body.editorial-home > .editorial-footer,body.editorial-project > .editorial-foot
 
 /* Preserve the curved glyph overshoot in the footer wordmark. */
 .editorial-footer .editorial-footer-name {overflow:visible}
+
+/* Match the About and Work in Progress labels to the Featured Projects rule. */
+.editorial-home #about > .editorial-label .editorial-rule,
+.editorial-home #currently-building > .editorial-label .editorial-rule {
+  flex:1;
+  background:var(--text);
+}
+
+/* Safari can sample the BODY background color for rubber-band scrolling.
+   Give both canvas layers the footer color; paint the white page above it
+   with a gradient, ending in black beneath the footer. Native bounce stays on. */
+html:has(body.editorial-home),html:has(body.editorial-project) {
+  background-color:#111111;
+  overscroll-behavior-y:auto;
+}
+body.editorial-home,body.editorial-project {
+  background-color:var(--text);
+  background-image:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 2px),var(--text) calc(100% - 2px),var(--text) 100%);
+  background-repeat:no-repeat;
+  overscroll-behavior-y:auto;
+}
