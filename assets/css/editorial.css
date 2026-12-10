@@ -222,3 +222,18 @@ body.editorial-project {
  .editorial-project .project-page {padding:36px 20px 64px}
  .editorial-project .project-lead,.editorial-project .project-detail p,.editorial-project .gallery-description,.editorial-project .arduino-experiment-detail p,.editorial-project .arduino-overview-note,.editorial-project .metro-workbench-content p,.editorial-project .metro-log-card p {text-align:left}
 }
+
+/* About copy follows the same left column as the workbench photograph. */
+.editorial-home {
+  --workbench-image-share: 51.2195121951%;
+}
+@media (min-width:769px) {
+  .editorial-home .current-build-card {
+    grid-template-columns: minmax(0,var(--workbench-image-share)) minmax(0,1fr);
+  }
+  .editorial-home #about > p:not(.eyebrow) {
+    max-width:var(--workbench-image-share);
+    margin-left:0;
+    margin-right:0;
+  }
+}
