@@ -1,3 +1,75 @@
+/* Native rubber-band colors and reload position, independent of motion settings. */
+(() => {
+  const root = document.documentElement;
+  const key = 'editorial-scroll:' + location.pathname + location.search;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  let saved = null;
+  try {
+    if (navigation?.type === 'reload') {
+      const record = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (record && record.hash === location.hash && Number.isFinite(record.y)) saved = record;
+    }
+  } catch (_) {}
+  let restoring = saved !== null;
+  let frame = 0;
+  const originalRestoration = history.scrollRestoration;
+  if (restoring) {
+    history.scrollRestoration = 'manual';
+    root.classList.add('editorial-restoring-scroll');
+  }
+
+  function paintCanvas() {
+    const max = Math.max(0, root.scrollHeight - root.clientHeight);
+    root.classList.toggle('editorial-at-bottom', max > 0 && window.scrollY >= max - 4);
+  }
+  function savePosition() {
+    if (restoring) return;
+    try {
+      sessionStorage.setItem(key, JSON.stringify({
+        y: Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight)),
+        hash: location.hash
+      }));
+    } catch (_) {}
+  }
+  function update() {
+    frame = 0;
+    paintCanvas();
+    savePosition();
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  function finishRestore() {
+    if (!restoring) return;
+    restoring = false;
+    root.classList.remove('editorial-restoring-scroll');
+    history.scrollRestoration = originalRestoration;
+    update();
+  }
+
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.addEventListener('hashchange', schedule);
+  window.addEventListener('pageshow', schedule);
+  window.addEventListener('pagehide', savePosition);
+  paintCanvas();
+
+  if (restoring) {
+    // Do not override a visitor who starts scrolling before loading finishes.
+    window.addEventListener('touchstart', finishRestore, { passive: true, once: true });
+    window.addEventListener('wheel', finishRestore, { passive: true, once: true });
+    const loaded = document.readyState === 'complete' ? Promise.resolve() :
+      new Promise(resolve => window.addEventListener('load', resolve, { once: true }));
+    loaded.then(() => document.fonts ? document.fonts.ready : undefined).then(() => {
+      if (!restoring) return;
+      window.scrollTo(0, saved.y);
+      requestAnimationFrame(finishRestore);
+    }).catch(finishRestore);
+  } else {
+    schedule();
+  }
+})();
+
 /* One-time editorial reveals. Content is visible by default, even without JS. */
 (() => {
   if (!('IntersectionObserver' in window) ||
