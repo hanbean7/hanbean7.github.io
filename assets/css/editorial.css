@@ -1,6 +1,7 @@
 /* Homepage redesign. Project pages retain their existing theme.
    Replace the two placeholder elements with SVG assets when ready. */
-body.editorial-home {
+body.editorial-home,
+body.editorial-project {
   --bg:#fff; --surface:#fff; --text:#111111; --muted:#29394f;
   --accent:#d01828; --accent-dark:#b51322; --highlight:#f5f5f5;
   --border:#d4d4d4; --tag-bg:#f5f5f5; --button-hover:#a5101d;
@@ -195,4 +196,29 @@ body.editorial-home {
   .editorial-home .current-build-content > p:not(.current-build-category) {
     text-align:left;
   }
+}
+
+/* Shared editorial identity for project pages; interactive components keep their layouts. */
+.editorial-project {--gallery-bg:#f5f5f5;--station-outline:#777;--current:#d01828}
+.editorial-project header {position:relative;z-index:10;border:0;background:var(--bg)}
+.editorial-project .navbar {max-width:1360px;width:calc(100% - 80px);padding:20px 0;border-bottom:1px solid var(--text)}
+.editorial-project .logo,.editorial-project .nav-links a {font:600 13px var(--editorial-mono);text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px}
+.editorial-project .nav-links {width:min(58%,640px);justify-content:space-between;gap:12px}
+.editorial-project .navbar a:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.editorial-project .project-page {max-width:1120px;padding:48px 40px 80px}
+.editorial-project .project-page h1,.editorial-project .project-page h2,.editorial-project .project-page h3 {font-family:'Anton',Impact,sans-serif;font-weight:400;letter-spacing:0;text-align:left;text-transform:uppercase}
+.editorial-project .project-intro h1 {font-size:clamp(40px,6vw,82px);line-height:1.12;max-width:none}
+.editorial-project .project-page h2 {font-size:clamp(30px,3.6vw,48px);line-height:1.15}
+.editorial-project .project-page h3 {line-height:1.25}
+.editorial-project .eyebrow,.editorial-project .back-link,.editorial-project .metro-kicker,.editorial-project .arduino-kicker {font-family:var(--editorial-mono)}
+.editorial-project .project-intro .eyebrow {border-bottom:1px solid var(--border);padding-bottom:10px}
+.editorial-project .project-lead,.editorial-project .project-detail p,.editorial-project .gallery-description,.editorial-project .arduino-experiment-detail p,.editorial-project .arduino-overview-note,.editorial-project .metro-workbench-content p,.editorial-project .metro-log-card p {text-align:justify;text-align-last:left;max-width:none}
+.editorial-project .tags span,.editorial-project .btn,.editorial-project .carousel-viewport,.editorial-project .arduino-overview,.editorial-project .arduino-experiment,.editorial-project .arduino-roadmap,.editorial-project .arduino-facts span,.editorial-project .metro-stat,.editorial-project .metro-map,.editorial-project .metro-workbench-content,.editorial-project .metro-workbench img,.editorial-project .metro-log-card,.editorial-project .metro-chips span {border-radius:0}
+.editorial-project footer {font-family:var(--editorial-mono)}
+@media(max-width:768px){
+ .editorial-project .navbar {width:calc(100% - 40px);padding:8px 0;gap:4px;align-items:flex-start}
+ .editorial-project .nav-links {width:100%;gap:8px;flex-wrap:wrap}
+ .editorial-project .nav-links a {font-size:12px}
+ .editorial-project .project-page {padding:36px 20px 64px}
+ .editorial-project .project-lead,.editorial-project .project-detail p,.editorial-project .gallery-description,.editorial-project .arduino-experiment-detail p,.editorial-project .arduino-overview-note,.editorial-project .metro-workbench-content p,.editorial-project .metro-log-card p {text-align:left}
 }
