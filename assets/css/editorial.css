@@ -532,3 +532,8 @@ html.editorial-modal-open {overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .editorial-home .btn,.editorial-project .btn {transition:none;transform:none}
 }
+
+/* Keep the native Safari bounce; explicitly paint the canvas and theme at the footer. */
+html.editorial-at-bottom {background:#111111}
+html.editorial-at-bottom body.editorial-home,html.editorial-at-bottom body.editorial-project {background-color:#111111}
+.editorial-index a > span:last-child,.editorial-notes a > span:last-child {font-family:Arial,sans-serif;font-variant-emoji:text;color:var(--text)}
