@@ -108,3 +108,61 @@
   addEventListener('load',schedule);
   update();
 })();
+
+/* Native modal image viewer. Existing swipe gallery remains untouched. */
+(() => {
+  if (!window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const sources = [
+    ['.roomba-carousel', '.carousel-slide:not([aria-hidden="true"]) img'],
+    ['.metro-workbench', 'img'],
+    ['.arduino-overview-graphic', 'img']
+  ];
+  const dialog = document.createElement('dialog');
+  dialog.className = 'editorial-lightbox';
+  dialog.setAttribute('aria-label','Full-size project image');
+  const close = document.createElement('button');
+  close.type = 'button'; close.className = 'editorial-lightbox-close'; close.textContent = 'Close ×';
+  const image = document.createElement('img');
+  const caption = document.createElement('p');
+  const original = document.createElement('a');
+  original.target = '_blank'; original.rel = 'noopener noreferrer'; original.textContent = 'Open original image ↗';
+  dialog.append(close,image,caption,original);
+  document.body.append(dialog);
+  let opener;
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', e => { if(e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { document.documentElement.classList.remove('editorial-modal-open'); if(opener) opener.focus({preventScroll:true}); });
+  for(const [selector, imgSelector] of sources) {
+    const group = document.querySelector(selector);
+    if(!group) continue;
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'editorial-view-image'; button.textContent = 'View full-size image ↗';
+    group.after(button);
+    button.addEventListener('click', () => {
+      const source = group.querySelector(imgSelector) || group.querySelector('img');
+      if(!source) return;
+      opener = button; image.src = source.currentSrc || source.src; image.alt = source.alt;
+      caption.textContent = source.alt; original.href = image.src;
+      dialog.showModal(); document.documentElement.classList.add('editorial-modal-open'); close.focus();
+    });
+  }
+})();
+
+/* Active section navigation, without changing URL hashes or scroll position. */
+(() => {
+  if(!document.body.classList.contains('editorial-home')) return;
+  const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const pairs = links.map(link => [link,document.getElementById(link.hash.slice(1))]).filter(pair => pair[1]);
+  let frame = 0;
+  function update() {
+    frame = 0;
+    let active = null;
+    for(const [link,section] of pairs) if(section.getBoundingClientRect().top <= innerHeight * .35) active = link;
+    for(const [link] of pairs) {
+      if(link === active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update);}
+  addEventListener('scroll',schedule,{passive:true}); addEventListener('resize',schedule,{passive:true}); update();
+})();
