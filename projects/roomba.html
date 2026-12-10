@@ -32,9 +32,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css?v={{ site.time | date: '%s' }}">
   <script src="/assets/js/editorial-motion.js?v={{ site.time | date: '%s' }}" defer></script>
+  <link rel="icon" type="image/webp" href="/assets/images/korean-name.webp">
+  <meta property="og:title" content="C++ Robotic Vacuum Simulator | Lukas Kim">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hanbean7.github.io/projects/roomba.html">
+  <meta property="og:image" content="https://hanbean7.github.io/assets/images/roomba-simulator1.png">
 </head>
 
 <body class="editorial-project">
+  <div class="editorial-reading-progress" aria-hidden="true"></div>
   <!-- =========================================
        NAVIGATION BAR
        ========================================= -->
@@ -80,6 +86,12 @@
         <span>Windows API</span>
         <span>GDI</span>
       </div>
+    <dl class="editorial-data" aria-label="Project specifications">
+        <div><dt>Platform</dt><dd>Windows desktop</dd></div>
+        <div><dt>Environment</dt><dd>14 × 10 grid · five layouts</dd></div>
+        <div><dt>Path planning</dt><dd>BFS + 2-opt</dd></div>
+        <div><dt>Result</dt><dd>Animated cleaning and return to dock</dd></div>
+      </dl>
     </section>
 
     <!-- =========================================
@@ -171,6 +183,7 @@
         </div>
 
         <!-- Slide counter, updated by JavaScript -->
+        <p class="editorial-figure-caption">FIG 01–03 / Simulator screenshots · Windows GDI</p>
         <p class="carousel-counter"
            id="carouselCounter"
            aria-live="polite">1 / 3</p>
@@ -314,6 +327,10 @@
 
     <!-- ---------- BACK TO PROJECTS ---------- -->
     <a href="/#projects" class="back-link">← Back to Projects</a>
+    <nav class="editorial-next" aria-label="Explore other projects">
+      <a href="/projects/pedalboard.html"><small>← PREVIOUS PROJECT</small><strong>DIY Modular Bass Pedalboard</strong></a>
+      <a href="/projects/arduino.html"><small>NEXT PROJECT →</small><strong>Arduino Electronics Projects</strong></a>
+    </nav>
   </main>
 
   <!-- =========================================
