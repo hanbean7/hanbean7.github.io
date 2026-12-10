@@ -52,10 +52,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css?v={{ site.time | date: '%s' }}">
   <script src="/assets/js/editorial-motion.js?v={{ site.time | date: '%s' }}" defer></script>
+  <link rel="icon" type="image/webp" href="/assets/images/korean-name.webp">
+  <meta property="og:title" content="DIY Modular Bass Pedalboard | Lukas Kim">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hanbean7.github.io/projects/pedalboard.html">
+  <meta property="og:image" content="https://hanbean7.github.io/assets/images/preamp-v1.jpg">
 </head>
 
 
 <body class="editorial-project">
+  <div class="editorial-reading-progress" aria-hidden="true"></div>
 
   <!-- =========================================
        NAVIGATION BAR
@@ -120,6 +126,12 @@
         <span>Audio Effects</span>
       </div>
 
+    <dl class="editorial-data" aria-label="Project specifications">
+        <div><dt>Scope</dt><dd>Five custom pedals</dd></div>
+        <div><dt>Prototype</dt><dd>TL072 Preamp V1</dd></div>
+        <div><dt>Power</dt><dd>9V battery</dd></div>
+        <div><dt>Next step</dt><dd>Circuit refinement and PCB design</dd></div>
+      </dl>
     </section>
 
 
@@ -360,6 +372,7 @@
       </div>
 
 
+      <p class="editorial-figure-caption">FIG 01 / TL072 breadboard prototype · Dec 4, 2026</p>
       <!-- ---------- FEATURED PROTOTYPE ---------- -->
 
       <div class="metro-workbench">
@@ -474,6 +487,10 @@
       ← Back to Projects
     </a>
 
+    <nav class="editorial-next" aria-label="Explore other projects">
+      <a href="/projects/arduino.html"><small>← PREVIOUS PROJECT</small><strong>Arduino Electronics Projects</strong></a>
+      <a href="/projects/roomba.html"><small>NEXT PROJECT →</small><strong>C++ Robotic Vacuum Simulator</strong></a>
+    </nav>
   </main>
 
 
