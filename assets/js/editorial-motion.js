@@ -24,14 +24,18 @@
     // cannot repeatedly flip the canvas during rubber-band scrolling.
     const remaining = max - window.scrollY;
     const wasDark = root.classList.contains('editorial-at-bottom');
-    root.classList.toggle('editorial-at-bottom',
-      max > 0 && remaining <= (wasDark ? 240 : 120));
+    const dark = max > 0 && (remaining <= (wasDark ? 480 : 320) || window.scrollY > max);
+    root.classList.toggle('editorial-at-bottom', dark);
+    let theme = document.querySelector('meta[name="theme-color"]');
+    if (!theme) { theme = document.createElement('meta'); theme.name = 'theme-color'; document.head.append(theme); }
+    const color = dark ? '#111111' : '#ffffff';
+    if (theme.content !== color) theme.content = color;
   }
   function savePosition() {
     if (restoring) return;
     try {
       sessionStorage.setItem(key, JSON.stringify({
-        y: Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight)),
+        y: Math.max(0, Math.min(window.scrollY, Math.max(0, root.scrollHeight - root.clientHeight))),
         hash: location.hash
       }));
     } catch (_) {}
@@ -54,6 +58,7 @@
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('hashchange', schedule);
   window.addEventListener('pageshow', schedule);
   window.addEventListener('pagehide', savePosition);
