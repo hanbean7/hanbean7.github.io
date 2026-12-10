@@ -519,7 +519,7 @@ html.editorial-restoring-scroll {
 
 /* Symmetric ease-in-out, matched to the supplied motion curve. */
 .editorial-home,.editorial-project {
-  --editorial-easing:cubic-bezier(.333333,0,.666667,1);
+  --editorial-easing:cubic-bezier(.45,0,.55,1);
 }
 .editorial-home .btn,.editorial-project .btn {
   transition-timing-function:var(--editorial-easing);
