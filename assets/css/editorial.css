@@ -85,3 +85,24 @@ body.editorial-home {
 @media(max-width:480px){
   .editorial-home #projects h2::after {width:.52em;height:.52em;margin-left:.1em}
 }
+
+/* Poster typography: common horizontal grid, fitted headings and distributed labels. */
+.editorial-home .navbar {max-width:1360px}
+.editorial-home .nav-links {width:min(58%,640px);justify-content:space-between;gap:12px}
+.editorial-home .editorial-hero-info {display:block;border-top:0;padding-top:0;margin-top:12px}
+.editorial-home .hero .editorial-role {background:var(--accent);color:var(--on-accent);padding:6px 12px;margin:0 0 18px;max-width:none}
+.editorial-role svg,.editorial-heading svg {display:block;width:100%;height:auto;overflow:visible}
+.editorial-role svg text,.editorial-heading svg text {font-family:var(--editorial-display);font-weight:800;fill:currentColor;letter-spacing:0}
+.editorial-home .editorial-hero-info>p:not(.eyebrow) {max-width:750px}
+.editorial-home .section h2.editorial-heading {display:flex;align-items:center;gap:clamp(8px,1.5vw,20px);margin:0 0 24px;line-height:1}
+.editorial-heading svg {flex:1;min-width:0}
+.editorial-home #projects h2.editorial-heading::after {flex:none;width:clamp(32px,7vw,90px);height:clamp(32px,7vw,90px);margin:0}
+.editorial-home .section>.eyebrow {border-bottom:1px solid var(--border);padding-bottom:8px;margin:0 0 12px}
+.editorial-home .project-card h3 {font-family:var(--editorial-display);font-weight:800;text-transform:uppercase;letter-spacing:.025em;font-size:clamp(24px,2.6vw,38px);line-height:1.05;margin:12px 0}
+.editorial-home .project-card .project-type {font-family:var(--editorial-mono);letter-spacing:.045em}
+@media(max-width:768px){
+ .editorial-home .nav-links {width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .editorial-home .nav-links a {font-size:12px}
+ .editorial-home .hero .editorial-role {padding:5px 7px;margin-bottom:14px}
+ .editorial-home .section h2.editorial-heading {margin-bottom:20px}
+}
