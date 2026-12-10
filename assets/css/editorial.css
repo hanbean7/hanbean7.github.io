@@ -471,55 +471,41 @@ html.editorial-restoring-scroll {
   }
 }
 
-/* Persistent reveal states: no visible-to-hidden jump at the trigger.
-   Clip masks preserve layout, contrast and the natural image proportions. */
-@media (prefers-reduced-motion:no-preference) {
-  [data-editorial-reveal][data-reveal-state] {
-    --reveal-hidden:inset(0 0 100% 0);
-    --reveal-shown:inset(0 0 0 0);
-    --reveal-duration:800ms;
-    clip-path:var(--reveal-shown);
-  }
-  [data-editorial-reveal="heading"][data-reveal-state],
-  [data-editorial-reveal="wordmark"][data-reveal-state] {
-    --reveal-hidden:inset(-20% -5% 120% -5%);
-    --reveal-shown:inset(-20% -5% -20% -5%);
-    --reveal-duration:720ms;
-  }
-  [data-editorial-reveal="wordmark"][data-reveal-state] {
-    --reveal-duration:850ms;
-  }
-  [data-editorial-reveal="rule"][data-reveal-state] {
-    --reveal-hidden:inset(0 100% 0 0);
-  }
-  [data-editorial-reveal][data-reveal-state="hidden"] {
-    clip-path:var(--reveal-hidden);
-    transition:none;
-  }
-  [data-editorial-reveal][data-reveal-state="revealed"] {
-    clip-path:var(--reveal-shown);
-    transition:clip-path var(--reveal-duration) var(--editorial-easing);
-  }
-  [data-editorial-reveal][data-reveal-state="instant"],
-  [data-editorial-reveal][data-reveal-state]:focus-within {
-    clip-path:none;
-    transition:none;
-  }
-}
 
-/* Reveal a complete project composition together, not its image separately.
-   A shorter mask travel in time keeps pace with normal touch scrolling. */
-@media (prefers-reduced-motion:no-preference) {
-  [data-editorial-reveal="group"][data-reveal-state] {
-    --reveal-hidden:inset(0 -2% 100% -2%);
-    --reveal-shown:inset(-2% -2% -2% -2%);
-    --reveal-duration:520ms;
-  }
-  [data-editorial-reveal="heading"][data-reveal-state] {
-    --reveal-duration:480ms;
-  }
-  [data-editorial-reveal="group"][data-reveal-state="revealed"],
-  [data-editorial-reveal="heading"][data-reveal-state="revealed"] {
-    transition:clip-path var(--reveal-duration) var(--editorial-easing);
-  }
+/* Editorial index and project data sheets */
+.editorial-index {margin:0 0 36px;border-top:1px solid var(--text)}
+.editorial-index a {display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0, .55fr) 20px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}
+.editorial-index a:hover,.editorial-index a:focus-visible {color:var(--accent)}
+.editorial-index .index-number,.editorial-index .index-status,.editorial-data dt,.editorial-figure-caption,.editorial-next small,.editorial-notes small {font:400 11px/1.5 var(--editorial-mono);letter-spacing:.04em}
+.editorial-index .index-number {color:var(--accent)}
+.editorial-index .index-status {color:var(--muted);text-transform:uppercase}
+.editorial-index strong {font-weight:600}
+.editorial-data {margin:24px 0 40px;border-top:1px solid var(--text);display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.editorial-data > div {padding:14px 12px 14px 0;border-bottom:1px solid var(--border);min-width:0}
+.editorial-data dt {color:var(--muted);text-transform:uppercase;margin:0 0 4px}
+.editorial-data dd {margin:0;font-weight:600;overflow-wrap:anywhere}
+.editorial-figure-caption {color:var(--muted);margin:10px 0 0;text-align:left}
+.editorial-next {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border-top:1px solid var(--text);padding:24px 0;margin-top:36px}
+.editorial-next a {color:var(--text);text-decoration:none;display:flex;flex-direction:column;gap:8px;min-width:0}
+.editorial-next a:last-child {text-align:right}
+.editorial-next a:hover {color:var(--accent)}
+.editorial-next small,.editorial-notes small {color:var(--accent)}
+.editorial-notes {border-top:1px solid var(--text)}
+.editorial-notes a {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:18px 0;border-bottom:1px solid var(--border);color:var(--text);text-decoration:none}
+.editorial-notes a:hover {color:var(--accent)}
+.editorial-notes small {grid-column:1}
+.editorial-notes strong {grid-column:1;font-size:clamp(16px,2vw,22px)}
+.editorial-notes a > span {grid-column:2;grid-row:1/span 2;align-self:center}
+.editorial-reading-progress {position:fixed;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:100;pointer-events:none}
+.editorial-home .editorial-rule {position:relative}
+@media(prefers-reduced-motion:no-preference) {
+  .editorial-line-entered::after {content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:editorial-ink-sweep 800ms var(--editorial-easing) both}
+}
+@keyframes editorial-ink-sweep {0%{transform:scaleX(0)}65%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@media(max-width:768px){
+ .editorial-index a {grid-template-columns:26px minmax(0,1fr) 18px;gap:3px 10px;min-height:52px}
+ .editorial-index .index-status {grid-column:2;grid-row:2}
+ .editorial-index a > span:last-child {grid-column:3;grid-row:1/span 2}
+ .editorial-data {margin-bottom:28px}
+ .editorial-next {gap:16px}
 }
