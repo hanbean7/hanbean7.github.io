@@ -1,0 +1,14 @@
+<a class="editorial-skip" href="#main-content">Skip to content</a>
+<header>
+  <nav class="navbar" aria-label="Main navigation">
+    <a href="{% if include.home %}#home{% else %}/{% endif %}" class="logo"><span class="editorial-brand">Portfolio / 2026 <span class="editorial-spark" aria-hidden="true"></span></span></a>
+    <div class="nav-links">
+      {% assign prefix = '/' %}{% if include.home %}{% assign prefix = '' %}{% endif %}
+      <a href="{{ prefix }}#about">About</a>
+      <a href="{{ prefix }}#projects">Projects</a>
+      <a href="{{ prefix }}#skills">Skills</a>
+      <a href="{{ prefix }}#field-notes">Notes</a>
+      <a href="{{ prefix }}#contact">Contact</a>
+    </div>
+  </nav>
+</header>
