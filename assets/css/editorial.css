@@ -501,3 +501,18 @@ html.editorial-at-bottom body.editorial-project {
 html.editorial-restoring-scroll {
   scroll-behavior:auto !important;
 }
+
+/* Keep all section labels aligned and the closing wordmark crisp. */
+.editorial-home #skills > .editorial-label .editorial-rule {
+  flex:1;
+  background:var(--text);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .editorial-reveal-active[data-editorial-reveal="wordmark"] {
+    animation-name:editorial-wordmark-reveal;
+  }
+}
+@keyframes editorial-wordmark-reveal {
+  from {clip-path:inset(-20% -5% 12% -5%);transform:translateY(4px)}
+  to {clip-path:inset(-20% -5% -20% -5%);transform:translateY(0)}
+}
