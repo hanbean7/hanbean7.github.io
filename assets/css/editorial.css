@@ -369,3 +369,15 @@ body.editorial-project {
  .editorial-home .nav-links a::after,.editorial-project .nav-links a::after,.editorial-home .project-thumbnail img,.editorial-home .current-build-image img {transition:none}
  .editorial-home .project-thumbnail:hover img,.editorial-home .project-thumbnail:focus-visible img,.editorial-home .current-build-image:hover img,.editorial-home .current-build-image:focus-visible img {transform:none}
 }
+
+/* Personal motto: a quiet two-line statement before the closing masthead. */
+.editorial-footer .editorial-footer-motto {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  margin:clamp(24px,4vw,48px) 0 0;
+}
+.editorial-footer .editorial-footer-motto p {
+  margin:0;color:var(--bg);font-family:Inter,Arial,sans-serif;
+  font-size:clamp(17px,2.1vw,30px);font-weight:500;line-height:1.4;letter-spacing:-.025em;
+}
+.editorial-footer-motto p span {display:block;color:#ff5964}
+.editorial-footer-motto .editorial-spark {color:#ff5964;width:clamp(16px,2.5vw,32px);height:clamp(16px,2.5vw,32px);margin-bottom:5px}
