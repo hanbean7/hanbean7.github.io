@@ -20,7 +20,12 @@
 
   function paintCanvas() {
     const max = Math.max(0, root.scrollHeight - root.clientHeight);
-    root.classList.toggle('editorial-at-bottom', max > 0 && window.scrollY >= max - 4);
+    // Use a generous footer zone and hysteresis so Safari toolbar resizing
+    // cannot repeatedly flip the canvas during rubber-band scrolling.
+    const remaining = max - window.scrollY;
+    const wasDark = root.classList.contains('editorial-at-bottom');
+    root.classList.toggle('editorial-at-bottom',
+      max > 0 && remaining <= (wasDark ? 240 : 120));
   }
   function savePosition() {
     if (restoring) return;
@@ -91,6 +96,7 @@
   let trigger;
   let reset;
   let resizeFrame = 0;
+  let lastWidth = document.documentElement.clientWidth;
   function connect() {
     if (trigger) trigger.disconnect();
     if (reset) reset.disconnect();
@@ -130,7 +136,11 @@
   }
   connect();
   window.addEventListener('resize', () => {
-    if (resizeFrame) return;
+    // Mobile browser chrome changes height during scrolling. Keep the
+    // observer stable unless the actual layout width changes.
+    const width = document.documentElement.clientWidth;
+    if (width === lastWidth || resizeFrame) return;
+    lastWidth = width;
     resizeFrame = requestAnimationFrame(() => {
       resizeFrame = 0;
       connect();
