@@ -509,3 +509,9 @@ html.editorial-restoring-scroll {
  .editorial-data {margin-bottom:28px}
  .editorial-next {gap:16px}
 }
+
+.editorial-home #field-notes > .editorial-label .editorial-rule {flex:1;background:var(--text)}
+.editorial-home .editorial-index a,.editorial-home .editorial-notes a {min-height:44px}
+.editorial-project .project-page {width:100%;box-sizing:border-box}
+.editorial-home > main {min-width:0}
+.editorial-home .editorial-index a:focus-visible,.editorial-home .editorial-notes a:focus-visible {outline-offset:2px}
