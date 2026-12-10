@@ -270,3 +270,40 @@ body.editorial-project {
  .editorial-ko {font-size:11px}
  .editorial-location svg {width:140px}
 }
+
+/* Art direction: hero is expressive, work is the focus, metadata stays quiet. */
+.editorial-home .navbar {max-width:1360px}
+.editorial-home .editorial-hero-caption {gap:16px;margin:0 0 10px}
+.editorial-home .editorial-hero-caption .editorial-ko {font-size:clamp(11px,1.15vw,15px)}
+.editorial-home .editorial-hero-caption .editorial-rule {background:var(--text);opacity:1}
+.editorial-home .editorial-hero-info > p:not(.eyebrow) {max-width:75ch}
+.editorial-home .section > .editorial-label {gap:10px;justify-content:flex-start}
+.editorial-home .section > .editorial-label .editorial-rule {flex:0 0 32px;background:var(--border);opacity:1}
+.editorial-home #projects > .editorial-label .editorial-rule {flex:1;background:var(--text)}
+.editorial-home #projects h2.editorial-heading::after {content:none;display:none}
+.editorial-home #currently-building .current-build-image::after {
+  width:clamp(32px,4.5vw,64px);right:14px;top:14px;transform:rotate(-12deg);
+}
+.editorial-home .editorial-location {gap:14px;justify-content:flex-end;align-items:center;color:var(--text)}
+.editorial-home .editorial-location svg {width:48px;flex:none}
+.editorial-location-copy {display:flex;flex-direction:column;gap:4px;border-left:1px solid var(--border);padding-left:14px}
+.editorial-location-copy .editorial-ko {font-size:15px;letter-spacing:0}
+.editorial-location-en {font:400 10px/1.4 var(--editorial-mono);letter-spacing:.06em;color:var(--muted)}
+.editorial-home #contact > .editorial-label .editorial-rule {flex:1;background:var(--text)}
+.editorial-home #contact > .editorial-label::after {content:"";width:12px;height:12px;flex:none;background:var(--accent);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.editorial-project .project-intro > .editorial-label {border-bottom:1px solid var(--border);padding-bottom:10px;gap:8px 12px}
+.editorial-project .project-intro > .editorial-label .editorial-rule {flex:1;background:transparent;min-width:0}
+.editorial-project .project-intro > .editorial-label .editorial-spark {display:none}
+@media(min-width:769px){
+ .editorial-home #about > .editorial-location {align-self:end;justify-self:end;padding:0 0 16px 24px;margin:0}
+ .editorial-home #about > p:not(.eyebrow) {min-width:0}
+}
+@media(max-width:768px){
+ .editorial-home .section > .editorial-label {gap:7px}
+ .editorial-home .section > .editorial-label .editorial-rule {flex-basis:16px}
+ .editorial-home #about > .editorial-location {justify-content:flex-start;margin:24px 0 0}
+ .editorial-home .editorial-location svg {width:34px}
+ .editorial-location-copy .editorial-ko {font-size:13px}
+ .editorial-home #currently-building .current-build-image::after {width:36px;top:10px;right:10px}
+ .editorial-project .project-intro > .editorial-label .editorial-ko {white-space:normal}
+}
