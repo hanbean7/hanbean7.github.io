@@ -177,6 +177,7 @@ body.editorial-project {
 .editorial-project .project-intro h1 {font-size:var(--editorial-heading-size);line-height:1.12;max-width:none}
 .editorial-project .project-page h2 {font-size:var(--editorial-subheading-size);line-height:1.15}
 .editorial-project .project-page h3 {line-height:1.25}
+.privacy-page p a {text-decoration:underline;text-underline-offset:0.15em}
 .editorial-project .eyebrow,.editorial-project .back-link,.editorial-project .metro-kicker,.editorial-project .arduino-kicker {font-family:var(--editorial-mono)}
 .editorial-project .project-intro .eyebrow {border-bottom:1px solid var(--border);padding-bottom:10px}
 .editorial-project .project-lead,.editorial-project .project-detail p,.editorial-project .gallery-description,.editorial-project .arduino-experiment-detail p,.editorial-project .arduino-overview-note,.editorial-project .metro-workbench-content p,.editorial-project .metro-log-card p {text-align:justify;text-align-last:left;max-width:none}

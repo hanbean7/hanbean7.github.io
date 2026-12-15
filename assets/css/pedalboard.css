@@ -49,7 +49,7 @@
 .metro-workbench { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
 .metro-workbench img { width:100%; height:390px; display:block; object-fit:cover; object-position:center 54%; border-radius:14px; }
 .metro-workbench-content { padding:28px; display:flex; flex-direction:column; justify-content:center; }
-.metro-success { align-self:flex-start; color:var(--success); background:var(--success-bg); font-size:11px; font-weight:700; border-radius:30px; padding:6px 11px; }
+.metro-success { align-self:flex-start; color:var(--success-text); background:var(--success-bg); font-size:11px; font-weight:700; border-radius:30px; padding:6px 11px; }
 .metro-workbench-content h3 { font-size:27px; margin:15px 0 7px; }
 .metro-workbench-content p { color:var(--muted); font-size:14px; line-height:1.75; margin:0 0 14px; }
 .metro-chips { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-top:10px; }
